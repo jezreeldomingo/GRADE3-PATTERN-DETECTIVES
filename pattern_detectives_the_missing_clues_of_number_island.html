@@ -1,0 +1,4185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern Detectives: The Missing Clues of Number Island | Grade 3 Math</title>
+
+  <!-- Child-Friendly Rounded Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5, Font Awesome & Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+
+  <!-- Interactive Libraries: SweetAlert2, Chart.js, jsPDF, html2canvas & Tone.js -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    :root {
+      --ink: #0f172a;
+      --radius-lg: 22px;
+      --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Floating Top-Right Smart TV Fullscreen & Classroom Distance Mode Controls */
+    #tv-control-bar {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 99980;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #tv-mode-btn {
+      padding: 8px 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    #tv-mode-btn.tv-active {
+      background: linear-gradient(180deg, #16a34a, #15803d);
+    }
+
+    #tv-mode-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    #fullscreen-btn {
+      padding: 8px 15px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    #fullscreen-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    #fullscreen-btn:active,
+    #tv-mode-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Keep SweetAlert2 dialogs centered & scaled proportionally inside #tv-stage */
+    #tv-stage .swal2-container {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 99995 !important;
+    }
+
+    /* =========================================================================
+       LARGE-SCREEN / SMART TV CLASSROOM VIEWING MODE (2–10 METERS DISTANCE)
+       Auto-enabled on Smart TVs, interactive flat panels & widescreen displays
+    ========================================================================= */
+    #tv-stage.tv-classroom-mode .app-shell {
+      padding: 10px 14px 12px;
+      gap: 12px;
+    }
+
+    #tv-stage.tv-classroom-mode .hud-chip {
+      font-size: 14.5px;
+      padding: 5px 12px;
+      border-width: 2.5px;
+    }
+
+    #tv-stage.tv-classroom-mode .btn-game {
+      font-size: 16px;
+      padding: 11px 18px;
+      border-width: 3px;
+      letter-spacing: 0.2px;
+    }
+
+    #tv-stage.tv-classroom-mode #play-level-title {
+      font-size: 24px !important;
+    }
+
+    #tv-stage.tv-classroom-mode #play-instruction,
+    #tv-stage.tv-classroom-mode #lab-prompt {
+      font-size: 21px !important;
+      line-height: 1.3;
+    }
+
+    #tv-stage.tv-classroom-mode .pattern-stage {
+      padding: 20px 18px;
+      gap: 16px;
+      border-width: 4px;
+    }
+
+    #tv-stage.tv-classroom-mode .pattern-tiles-row {
+      gap: 14px;
+    }
+
+    #tv-stage.tv-classroom-mode .pattern-tile {
+      min-width: 88px;
+      height: 88px;
+      padding: 0 18px;
+      font-size: 36px;
+      border-width: 4px;
+      border-radius: 20px;
+    }
+
+    #tv-stage.tv-classroom-mode .pattern-tile.blank-slot {
+      min-width: 98px;
+    }
+
+    #tv-stage.tv-classroom-mode .choices-grid {
+      gap: 16px;
+    }
+
+    #tv-stage.tv-classroom-mode .choice-btn {
+      font-size: 29px;
+      padding: 16px 14px;
+      border-width: 4px;
+      border-radius: 20px;
+    }
+
+    #tv-stage.tv-classroom-mode .rule-choice-btn {
+      font-size: 17.5px !important;
+      line-height: 1.35;
+      padding: 14px 16px !important;
+    }
+
+    #tv-stage.tv-classroom-mode #play-feedback-banner {
+      font-size: 18px !important;
+      padding: 6px 18px !important;
+    }
+
+    #tv-stage.tv-classroom-mode #play-rule-preview {
+      font-size: 15px !important;
+    }
+
+    #tv-stage.tv-classroom-mode .level-pill-card {
+      padding: 10px 12px;
+      border-width: 2.5px;
+    }
+
+    /* High-visibility focus outline for Smart TV remotes, keyboards & interactive pens */
+    #tv-stage.tv-classroom-mode button:focus-visible,
+    #tv-stage.tv-classroom-mode select:focus-visible,
+    #tv-stage.tv-classroom-mode input:focus-visible {
+      outline: 4px solid #f59e0b !important;
+      outline-offset: 3px;
+    }
+
+    /* Direct Launch Documentation Step Badges */
+    .launch-step-card {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .launch-step-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink);
+      background: #0ea5e9;
+    }
+
+    h1, h2, h3, h4, h5, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* =========================================================================
+       STANDALONE 16:9 SMART TV FULL-VIEWPORT CONTAINER & PROPORTIONAL SCALING
+    ========================================================================= */
+    .game-container {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    #game-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 35%, #e0f2fe 72%, #fef9c3 100%);
+    }
+
+    #game-wrapper:fullscreen,
+    #game-wrapper:-webkit-full-screen,
+    #game-wrapper:-moz-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+    }
+
+    #tv-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    #tv-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 35%, #e0f2fe 72%, #fef9c3 100%);
+      transform-origin: center center;
+      flex: 0 0 auto;
+    }
+
+    /* =========================================================================
+       FLOATING BACKGROUND SYMBOLS & CLOUDS
+    ========================================================================= */
+    .floating-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-sym {
+      position: absolute;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      opacity: 0.2;
+      color: #0369a1;
+      animation: floatUpDown 7s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    @keyframes pulseCrystal {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.65)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 20px rgba(192, 132, 252, 0.95)); transform: scale(1.06); }
+    }
+
+    @keyframes bobGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* =========================================================================
+       MAIN SHELL & TOP HUD BAR
+    ========================================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* Reserve right clearance exclusively for the scaled #tv-control-bar buttons */
+    .top-nav-row {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 7px 318px 7px 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
+    }
+
+    .hud-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .hud-chip.gold { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .hud-chip.purple { background: #f3e8ff; border-color: #d8b4fe; color: #6b21a8; }
+    .hud-chip.green { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+    /* =========================================================================
+       KID-FRIENDLY 3D BUBBLE GAME BUTTONS
+    ========================================================================= */
+    .btn-game {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 9px 16px;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      touch-action: manipulation;
+    }
+
+    .btn-game:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      color: #ffffff;
+    }
+
+    .btn-game:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-amber { background: linear-gradient(180deg, #fbbf24, #d97706); box-shadow: 0 4px 0 #92400e, 0 8px 16px rgba(217, 119, 6, 0.28); }
+    .btn-emerald { background: linear-gradient(180deg, #34d399, #059669); box-shadow: 0 4px 0 #065f46, 0 8px 16px rgba(5, 150, 105, 0.28); }
+    .btn-sky { background: linear-gradient(180deg, #38bdf8, #0284c7); box-shadow: 0 4px 0 #075985, 0 8px 16px rgba(2, 132, 199, 0.28); }
+    .btn-violet { background: linear-gradient(180deg, #a78bfa, #7c3aed); box-shadow: 0 4px 0 #5b21b6, 0 8px 16px rgba(124, 58, 237, 0.28); }
+    .btn-rose { background: linear-gradient(180deg, #fb7185, #e11d48); box-shadow: 0 4px 0 #9f1239, 0 8px 16px rgba(225, 29, 72, 0.28); }
+    .btn-slate { background: linear-gradient(180deg, #64748b, #334155); box-shadow: 0 4px 0 #1e293b, 0 8px 16px rgba(51, 65, 85, 0.25); }
+
+    /* =========================================================================
+       CARDS & VIEWS
+    ========================================================================= */
+    .game-view {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .game-view::-webkit-scrollbar {
+      display: none;
+    }
+
+    .game-view.active {
+      display: flex;
+    }
+
+    .island-card {
+      width: 100%;
+      max-width: none;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 14px 16px;
+    }
+
+    /* =========================================================================
+       HOME PAGE 16:9 HERO & INTERACTIVE SVG ISLAND MAP
+    ========================================================================= */
+    .home-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .map-container {
+      position: relative;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .island-svg {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-node:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+    }
+
+    .map-crystal {
+      animation: pulseCrystal 2.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .mascot-bob {
+      animation: bobGentle 3s ease-in-out infinite;
+    }
+
+    .level-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .level-pill-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      position: relative;
+    }
+
+    .level-pill-card:hover {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .level-pill-card.completed {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .level-pill-card.boss {
+      border-color: #8b5cf6;
+      background: #faf5ff;
+    }
+
+    /* =========================================================================
+       GAMEPLAY SCREEN (PATTERNS, CHOICES, VOICE BAR, BOSS METER)
+    ========================================================================= */
+    #view-play > .island-card,
+    #view-lab > .island-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      justify-content: space-between;
+    }
+
+    .voice-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+      border: 2px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 8px 12px;
+    }
+
+    .pattern-stage {
+      flex: 1 1 auto;
+      width: 100%;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ecfeff 100%);
+      border: 3px solid #fbbf24;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.18);
+    }
+
+    .pattern-tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pattern-tile {
+      min-width: 72px;
+      height: 72px;
+      padding: 0 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 5px 0 #0284c7, 0 8px 14px rgba(2, 132, 199, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      transition: transform 0.2s ease;
+    }
+
+    .pattern-tile.blank-slot {
+      background: #fef3c7;
+      border: 3px dashed #d97706;
+      box-shadow: 0 5px 0 #b45309;
+      color: #b45309;
+      min-width: 84px;
+      animation: bobGentle 2s ease-in-out infinite;
+    }
+
+    .pattern-tile.filled-correct {
+      background: #dcfce7;
+      border: 3px solid #16a34a;
+      box-shadow: 0 5px 0 #15803d;
+      color: #166534;
+      animation: none;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .choices-grid.rule-mode {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e293b;
+      box-shadow: 0 5px 0 #94a3b8;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #0284c7;
+    }
+
+    .choice-btn.is-correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      box-shadow: 0 5px 0 #15803d !important;
+    }
+
+    .choice-btn.is-wrong {
+      background: #ffe4e6 !important;
+      border-color: #e11d48 !important;
+      color: #881337 !important;
+      box-shadow: 0 5px 0 #9f1239 !important;
+    }
+
+    .rule-choice-btn {
+      font-size: 15px !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-weight: 800 !important;
+      padding: 12px 14px !important;
+      text-align: left;
+    }
+
+    .crystal-shards {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .shard {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+    }
+
+    .shard.restored {
+      background: linear-gradient(135deg, #c084fc, #7c3aed);
+      border-color: #f5d0fe;
+      opacity: 1;
+      transform: scale(1.1);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.7);
+    }
+
+    /* =========================================================================
+       CERTIFICATE & IMIP PRINTABLE SHEETS
+    ========================================================================= */
+    .certificate-frame {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 48%, #fef3c7 100%);
+      border: 10px double #d97706;
+      border-radius: 20px;
+      padding: 26px 32px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 36px rgba(146, 64, 14, 0.16);
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .imip-sheet {
+      background: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px 24px;
+      color: #0f172a;
+    }
+
+    .imip-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .imip-table th,
+    .imip-table td {
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+
+    .imip-table th {
+      background: #e0f2fe;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+
+    /* =========================================================================
+       MODALS INSIDE #tv-stage (PROPORTIONALLY SCALED UP TO 4K & FULLSCREEN)
+    ========================================================================= */
+    .custom-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 99990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .custom-modal-backdrop.open {
+      display: flex;
+    }
+
+    .custom-modal-box {
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 92%;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE / PORTRAIT FALLBACK)
+    ========================================================================= */
+    @media (max-width: 900px) and (orientation: portrait) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-nav-row {
+        padding: 54px 12px 10px 12px;
+      }
+      .choices-grid,
+      .choices-grid.rule-mode {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .level-mini-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* =========================================================================
+       PRINT STYLES FOR IMIP & CERTIFICATE
+    ========================================================================= */
+    @media print {
+      html, body, .game-container, #game-wrapper, #tv-viewport, #tv-stage, .app-shell, .game-view {
+        height: auto !important;
+        width: 100% !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+      #tv-control-bar, .top-nav-row, .no-print, .floating-bg {
+        display: none !important;
+      }
+      .island-card {
+        border: none !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper" class="game-container">
+    <div id="tv-viewport">
+      <div id="tv-stage">
+        <!-- Scaled Smart TV Fullscreen & Classroom Viewing Distance Controls -->
+        <div id="tv-control-bar" class="no-print">
+          <button id="tv-mode-btn" type="button" onclick="toggleClassroomTVMode()" title="Toggle Large-Screen Classroom Viewing Optimization (2–10 meters)">
+            📺 TV Mode: Auto
+          </button>
+          <button id="fullscreen-btn" type="button" onclick="toggleFullscreen()" title="Toggle Native Fullscreen (Shortcut: F)">
+            ⛶ Fullscreen
+          </button>
+        </div>
+
+        <!-- Animated Floating Math Symbols Background -->
+        <div class="floating-bg" aria-hidden="true">
+          <div class="float-sym" style="top:8%; left:4%; font-size:42px; animation-delay:0s;">1a</div>
+          <div class="float-sym" style="top:16%; right:9%; font-size:38px; animation-delay:1.2s;">5★</div>
+          <div class="float-sym" style="top:54%; left:2%; font-size:34px; animation-delay:2.1s;">2△</div>
+          <div class="float-sym" style="bottom:12%; right:6%; font-size:44px; animation-delay:0.8s;">A1</div>
+          <div class="float-sym" style="bottom:20%; left:14%; font-size:32px; animation-delay:3s;">100</div>
+          <div class="float-sym" style="top:34%; right:20%; font-size:30px; animation-delay:1.7s;">💎</div>
+        </div>
+
+        <div class="app-shell">
+          <!-- =================================================================
+               TOP NAVIGATION & HUD BAR
+          ================================================================= -->
+          <header class="top-nav-row no-print">
+            <div class="brand-pill" onclick="navigateTo('home')" title="Return to Number Island Map">
+              <div class="brand-icon">🕵️</div>
+              <div>
+                <div class="font-display fw-bold lh-1" style="font-size:17px; color:#0c4a6e;">
+                  PATTERN DETECTIVES
+                </div>
+                <div style="font-size:11px; font-weight:800; color:#0284c7;">
+                  Grade 3 Math • DepEd MATATAG • Number &amp; Algebra
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-chips">
+              <span class="hud-chip" id="hud-learner" title="Active Learner">
+                <i class="fa-solid fa-user-graduate text-primary"></i>
+                <span id="hud-learner-name">Guest Detective</span>
+              </span>
+              <span class="hud-chip gold">
+                ⭐ <span id="hud-score">0</span> pts
+              </span>
+              <span class="hud-chip purple">
+                💎 <span id="hud-crystals">0</span>/6
+              </span>
+              <span class="hud-chip green">
+                <span id="hud-rank">🥉 Junior Detective</span>
+              </span>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold" onclick="openAudioStudioModal()" title="Music, SFX & Classroom Teacher Voice Settings">
+                🎵 Audio &amp; Voice
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold" onclick="openDirectLaunchGuide()" title="How to Open Directly on a Smart TV">
+                📺 TV Guide
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill fw-bold" onclick="openRegistrationModal()" title="Register or Switch Learner">
+                📝 Register
+              </button>
+            </div>
+          </header>
+
+          <!-- =================================================================
+               VIEW 1: HOME PAGE (ANIMATED NUMBER ISLAND MAP & MAIN MENU)
+          ================================================================= -->
+          <section id="view-home" class="game-view active">
+            <div class="home-grid">
+              <!-- Left Column: Animated Interactive Number Island SVG Map -->
+              <div class="map-container">
+                <div class="d-flex justify-content-between align-items-center px-3 pt-2 text-white" style="z-index:2;">
+                  <span class="badge rounded-pill bg-dark bg-opacity-50 px-3 py-1 fs-6 font-display">
+                    🗺️ Number Island Adventure Map
+                  </span>
+                  <span class="badge rounded-pill bg-warning text-dark fw-bold px-3 py-1">
+                    Click any island region to play!
+                  </span>
+                </div>
+
+                <svg class="island-svg" viewBox="0 0 760 410" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive Number Island Map">
+                  <defs>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                    <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fde68a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#4ade80" />
+                      <stop offset="100%" stop-color="#16a34a" />
+                    </linearGradient>
+                    <linearGradient id="crystalGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f0abfc" />
+                      <stop offset="50%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Ocean Waves -->
+                  <rect width="760" height="410" fill="url(#seaGrad)" />
+                  <path d="M 30 370 Q 80 358 130 370 T 230 370" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round" />
+                  <path d="M 520 385 Q 570 373 620 385 T 720 385" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round" />
+
+                  <!-- Fluffy Clouds -->
+                  <g fill="#ffffff" opacity="0.88">
+                    <ellipse cx="115" cy="48" rx="44" ry="18" />
+                    <ellipse cx="145" cy="40" rx="30" ry="16" />
+                    <ellipse cx="620" cy="52" rx="48" ry="18" />
+                    <ellipse cx="655" cy="45" rx="30" ry="15" />
+                  </g>
+
+                  <!-- Island Sand & Lush Grass Base -->
+                  <ellipse cx="380" cy="245" rx="335" ry="132" fill="url(#sandGrad)" stroke="#fef3c7" stroke-width="5" />
+                  <ellipse cx="380" cy="232" rx="306" ry="110" fill="url(#grassGrad)" />
+
+                  <!-- Dotted Detective Trail Connecting All 6 Regions -->
+                  <path d="M 135 245 Q 200 175 265 162 T 415 162 T 555 215 T 620 278 T 380 250"
+                        fill="none" stroke="#fffbeb" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round" opacity="0.92" />
+
+                  <!-- LEVEL 1: Repetition Forest -->
+                  <g class="map-node" onclick="launchLevel(1)">
+                    <circle cx="135" cy="245" r="44" fill="#15803d" stroke="#ffffff" stroke-width="4" />
+                    <text x="135" y="242" text-anchor="middle" font-size="30">🌲🐝</text>
+                    <rect x="74" y="284" width="122" height="26" rx="13" fill="#065f46" />
+                    <text x="135" y="301" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">L1: Forest</text>
+                  </g>
+
+                  <!-- LEVEL 2: Increasing Mountain -->
+                  <g class="map-node" onclick="launchLevel(2)">
+                    <circle cx="255" cy="154" r="44" fill="#0284c7" stroke="#ffffff" stroke-width="4" />
+                    <text x="255" y="154" text-anchor="middle" font-size="30">🏔️📈</text>
+                    <rect x="190" y="192" width="130" height="26" rx="13" fill="#075985" />
+                    <text x="255" y="209" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">L2: Mountain</text>
+                  </g>
+
+                  <!-- LEVEL 3: Decreasing Cave -->
+                  <g class="map-node" onclick="launchLevel(3)">
+                    <circle cx="485" cy="146" r="44" fill="#475569" stroke="#ffffff" stroke-width="4" />
+                    <text x="485" y="146" text-anchor="middle" font-size="30">🕳️📉</text>
+                    <rect x="424" y="184" width="122" height="26" rx="13" fill="#1e293b" />
+                    <text x="485" y="201" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">L3: Cave</text>
+                  </g>
+
+                  <!-- LEVEL 4: Mixed Pattern Jungle -->
+                  <g class="map-node" onclick="launchLevel(4)">
+                    <circle cx="622" cy="235" r="44" fill="#ca8a04" stroke="#ffffff" stroke-width="4" />
+                    <text x="622" y="235" text-anchor="middle" font-size="30">🌴★</text>
+                    <rect x="560" y="274" width="124" height="26" rx="13" fill="#854d0e" />
+                    <text x="622" y="291" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">L4: Jungle</text>
+                  </g>
+
+                  <!-- LEVEL 5: Pattern Master Challenge -->
+                  <g class="map-node" onclick="launchLevel(5)">
+                    <circle cx="495" cy="316" r="42" fill="#e11d48" stroke="#ffffff" stroke-width="4" />
+                    <text x="495" y="317" text-anchor="middle" font-size="28">🧭🏆</text>
+                    <rect x="428" y="352" width="134" height="26" rx="13" fill="#9f1239" />
+                    <text x="495" y="369" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">L5: Master</text>
+                  </g>
+
+                  <!-- CENTER BOSS: Pattern Crystal Altar -->
+                  <g class="map-node" onclick="launchLevel(6)">
+                    <circle cx="372" cy="242" r="50" fill="rgba(124, 58, 237, 0.25)" stroke="#f5d0fe" stroke-width="3" stroke-dasharray="6 4" />
+                    <polygon class="map-crystal" points="372,194 402,238 372,282 342,238" fill="url(#crystalGrad)" stroke="#ffffff" stroke-width="3.5" />
+                    <rect x="304" y="286" width="136" height="26" rx="13" fill="#5b21b6" />
+                    <text x="372" y="303" text-anchor="middle" fill="#ffffff" font-family="Fredoka" font-size="12.5" font-weight="700">👑 BOSS CRYSTAL</text>
+                  </g>
+
+                  <!-- Treasure Chest & Detective Mascot -->
+                  <g class="mascot-bob" onclick="openAchievementsView()" style="cursor:pointer;">
+                    <rect x="234" y="294" width="60" height="44" rx="10" fill="#b45309" stroke="#fde68a" stroke-width="3" />
+                    <text x="264" y="324" text-anchor="middle" font-size="26">🎁</text>
+                  </g>
+                  <g class="mascot-bob">
+                    <circle cx="88" cy="128" r="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" />
+                    <text x="88" y="139" text-anchor="middle" font-size="34">🕵️‍♂️</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Right Column: Storyline, Mission Buttons & Navigation -->
+              <div class="island-card d-flex flex-column justify-content-between gap-2">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                    <span class="badge bg-warning text-dark fw-bold rounded-pill px-3">
+                      ✨ Grade 3 Interactive Quest
+                    </span>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold" onclick="VoiceEngine.speakStory()">
+                      🔊 Hear Story
+                    </button>
+                  </div>
+                  <h1 class="font-display fw-bold mb-1" style="font-size:25px; color:#0f172a; line-height:1.15;">
+                    The Missing Clues of Number Island
+                  </h1>
+                  <p class="mb-2 text-secondary fw-semibold" style="font-size:13.5px; line-height:1.4;">
+                    Oh no! The <strong>Pattern Wizard</strong> lost Number Island's secret clues!
+                    Explore all 5 regions, solve repeating, increasing, decreasing &amp; mixed patterns,
+                    restore the <strong>💎 Pattern Crystal</strong>, and earn the title
+                    <strong>👑 Master Pattern Detective</strong>!
+                  </p>
+
+                  <!-- Quick Level Cards -->
+                  <div class="level-mini-grid mb-2" id="home-level-cards"></div>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="d-grid gap-2">
+                  <button type="button" class="btn-game btn-emerald py-2 fs-5" onclick="startAdventureFlow()">
+                    ▶ Start Adventure
+                  </button>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-sky w-100 py-2" style="font-size:13.5px;" onclick="showHowToPlay()">
+                        ❓ How to Play
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-violet w-100 py-2" style="font-size:13.5px;" onclick="navigateTo('lab')">
+                        🎲 Pattern Lab
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-amber w-100 py-2" style="font-size:13.5px;" onclick="navigateTo('achievements')">
+                        🏅 Achievements
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-sky w-100 py-2" style="font-size:13.5px;" onclick="navigateTo('leaderboard')">
+                        🏆 Leaderboard
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-slate w-100 py-2" style="font-size:13.5px;" onclick="requestAdminAccess('teacher')">
+                        👩‍🏫 Teacher Dashboard
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-rose w-100 py-2" style="font-size:13.5px;" onclick="requestAdminAccess('imip')">
+                        📊 IMIP Dashboard
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-emerald w-100 py-2" style="font-size:13.5px;" onclick="navigateTo('certificate')">
+                        🎓 Certificate
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" class="btn-game btn-slate w-100 py-2" style="font-size:13.5px;" onclick="confirmExitGame()">
+                        🚪 Exit
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 2: ACTIVE GAMEPLAY VIEW (LEVELS 1-5 & BOSS BATTLE)
+          ================================================================= -->
+          <section id="view-play" class="game-view">
+            <div class="island-card d-flex flex-column gap-2">
+              <!-- Level Title & Progress Row -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">
+                    ⬅ Map
+                  </button>
+                  <h2 class="font-display fw-bold m-0" id="play-level-title" style="font-size:21px; color:#0c4a6e;">
+                    Level 1: Repetition Forest
+                  </h2>
+                  <span class="badge rounded-pill bg-info text-dark fw-bold" id="play-category-badge">Repeating</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="badge bg-primary rounded-pill px-3 py-2" id="play-progress-badge">Clue 1 / 5</span>
+                  <span class="badge bg-warning text-dark rounded-pill px-3 py-2" id="play-streak-badge">🔥 Streak: 0</span>
+                  <span class="badge bg-dark rounded-pill px-3 py-2" id="play-timer-badge">⏱️ 0s</span>
+                </div>
+              </div>
+
+              <!-- Classroom Teacher Voice Control Bar -->
+              <div class="voice-toolbar">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="fw-bold text-primary" style="font-size:13px;">🎙️ Teacher Voice:</span>
+                  <button type="button" class="btn btn-sm btn-primary rounded-pill fw-bold" onclick="VoiceEngine.readCurrentInstruction()">
+                    📢 Read Instructions
+                  </button>
+                  <button type="button" class="btn btn-sm btn-success rounded-pill fw-bold" onclick="VoiceEngine.readCurrentPattern()">
+                    🔢 Read Pattern
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold" onclick="VoiceEngine.repeatLast()">
+                    🔁 Repeat
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="VoiceEngine.pauseResume()">
+                    ⏯ Pause
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" onclick="VoiceEngine.stop()">
+                    ⏹ Stop
+                  </button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" id="auto-read-toggle" checked onchange="VoiceEngine.autoRead = this.checked" />
+                    <label class="form-check-label fw-bold small" for="auto-read-toggle">Auto-Read</label>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-warning rounded-pill fw-bold" onclick="showCurrentHint()">
+                    💡 Hint
+                  </button>
+                </div>
+              </div>
+
+              <!-- Boss Crystal Fragment Meter (shown only in Level 6 Final Boss) -->
+              <div id="boss-meter-box" class="text-center p-2 rounded-4" style="display:none; background:linear-gradient(90deg,#f5f3ff,#ede9fe); border:2px solid #c4b5fd;">
+                <div class="fw-bold mb-1" style="color:#5b21b6; font-size:14px;">
+                  🧙‍♂️ PATTERN WIZARD BOSS BATTLE — Restore all 6 Pattern Crystal Fragments!
+                </div>
+                <div class="crystal-shards" id="boss-shards-row"></div>
+              </div>
+
+              <!-- Pattern Display Stage -->
+              <div class="pattern-stage">
+                <div class="text-center fw-bold" id="play-instruction" style="font-size:17px; color:#1e293b;">
+                  Find the missing term to complete the pattern!
+                </div>
+
+                <div class="pattern-tiles-row" id="play-pattern-tiles"></div>
+
+                <div id="play-feedback-banner" class="fw-bold text-center px-3 py-1 rounded-pill" style="min-height:28px; font-size:15px;"></div>
+              </div>
+
+              <!-- Multiple Choice Answer Buttons -->
+              <div class="choices-grid" id="play-choices-grid"></div>
+
+              <!-- Bottom Action Row (Next Clue) -->
+              <div class="d-flex justify-content-between align-items-center pt-1">
+                <div class="small fw-bold text-muted" id="play-rule-preview">
+                  🕵️ Tip: Look closely at what repeats, grows, or shrinks!
+                </div>
+                <button type="button" id="btn-next-question" class="btn-game btn-emerald px-4" style="display:none;" onclick="nextQuestion()">
+                  Next Clue ➡
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 3: RANDOM PATTERN GENERATOR LAB
+          ================================================================= -->
+          <section id="view-lab" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                  <h2 class="font-display fw-bold m-0 text-primary">🎲 Unlimited Random Pattern Generator Lab</h2>
+                  <p class="m-0 small fw-bold text-secondary">Generate endless Grade 3 patterns by type and difficulty for guided practice or classroom drills!</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Back to Map</button>
+              </div>
+
+              <div class="row g-2 align-items-end bg-light p-3 rounded-4 border">
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small mb-1">Pattern Type</label>
+                  <select id="lab-type" class="form-select fw-bold rounded-3">
+                    <option value="random">🎲 Surprise Mix (All Types)</option>
+                    <option value="repeating">🔁 Repeating Patterns</option>
+                    <option value="increasing">📈 Increasing Patterns</option>
+                    <option value="decreasing">📉 Decreasing Patterns</option>
+                    <option value="mixed">🧩 Mixed (Repeating + Inc/Dec)</option>
+                    <option value="letter">🔤 Letter &amp; Alphanumeric Patterns</option>
+                    <option value="shape">⭐ Shape &amp; Symbol Patterns</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold small mb-1">Difficulty</label>
+                  <select id="lab-difficulty" class="form-select fw-bold rounded-3">
+                    <option value="easy">🌱 Easy</option>
+                    <option value="medium" selected>⭐ Medium</option>
+                    <option value="hard">🔥 Hard (Multiple Missing Terms)</option>
+                  </select>
+                </div>
+                <div class="col-md-5 d-flex gap-2">
+                  <button type="button" class="btn-game btn-violet flex-grow-1" onclick="generateLabChallenge()">
+                    ✨ Generate New Pattern
+                  </button>
+                  <button type="button" class="btn-game btn-sky" onclick="VoiceEngine.readLabPattern()">
+                    🔊 Speak
+                  </button>
+                </div>
+              </div>
+
+              <div class="pattern-stage">
+                <div class="fw-bold" id="lab-prompt" style="font-size:16px;">Click "Generate New Pattern" to start practicing!</div>
+                <div class="pattern-tiles-row" id="lab-tiles"></div>
+                <div id="lab-feedback" class="fw-bold" style="min-height:24px;"></div>
+              </div>
+
+              <div class="choices-grid" id="lab-choices"></div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 4: ACHIEVEMENTS & REWARDS
+          ================================================================= -->
+          <section id="view-achievements" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h2 class="font-display fw-bold m-0 text-warning" style="color:#b45309 !important;">🏅 Detective Badges &amp; Rank Progression</h2>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-game btn-emerald py-1 px-3" onclick="navigateTo('certificate')">🎓 Certificate</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Back to Map</button>
+                </div>
+              </div>
+
+              <div class="row g-3" id="achievements-rank-row"></div>
+              <h5 class="font-display fw-bold m-0 text-primary">Mission Badges Unlocked</h5>
+              <div class="row g-3" id="achievements-badges-row"></div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 5: LEADERBOARD
+          ================================================================= -->
+          <section id="view-leaderboard" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <h2 class="font-display fw-bold m-0 text-primary">🏆 Number Island Detective Leaderboard</h2>
+                  <p class="m-0 small fw-bold text-secondary">Top Grade 3 Pattern Detectives ranked by score &amp; mastery</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Back to Map</button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover align-middle fw-bold">
+                  <thead class="table-primary">
+                    <tr>
+                      <th>Rank</th>
+                      <th>Learner Name</th>
+                      <th>Section</th>
+                      <th>Detective Title</th>
+                      <th>Accuracy</th>
+                      <th>Crystals</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderboard-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 6: CERTIFICATE GENERATOR (PDF & PRINT)
+          ================================================================= -->
+          <section id="view-certificate" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 no-print">
+                <h2 class="font-display fw-bold m-0 text-success">🎓 Detective Achievement Certificate</h2>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button type="button" class="btn-game btn-emerald py-1 px-3" onclick="exportElementToPDF('certificate-capture', 'Pattern_Detective_Certificate.pdf', 'landscape')">
+                    📄 Download PDF
+                  </button>
+                  <button type="button" class="btn-game btn-sky py-1 px-3" onclick="window.print()">
+                    🖨️ Print
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Back to Map</button>
+                </div>
+              </div>
+
+              <div id="certificate-capture" class="certificate-frame">
+                <div style="font-size:44px; line-height:1;">👑🕵️‍♂️💎</div>
+                <div class="text-uppercase fw-bold tracking-wide text-warning" style="letter-spacing:2px; font-size:13px; color:#b45309 !important;">
+                  Republic of the Philippines • Department of Education • Grade 3 Mathematics
+                </div>
+                <h1 class="font-display fw-bold mt-2 mb-1" style="font-size:34px; color:#0c4a6e;">
+                  CERTIFICATE OF ACHIEVEMENT
+                </h1>
+                <p class="fw-bold text-secondary mb-2">This certificate is proudly awarded to</p>
+                <div class="font-display fw-bold py-2 px-4 d-inline-block rounded-4 mb-2" id="cert-name" style="font-size:32px; color:#b45309; background:#fef3c7; border:2px dashed #f59e0b;">
+                  Guest Detective
+                </div>
+                <p class="fw-bold mb-1" style="font-size:15px;">
+                  Grade 3 – <span id="cert-section">Section Sample</span> | <span id="cert-school">Number Island Elementary School</span>
+                </p>
+                <p class="fw-semibold text-secondary mx-auto mb-3" style="max-width:640px; font-size:14.5px;">
+                  For demonstrating excellence in <strong>Number and Algebra</strong> by determining missing terms in
+                  repeating, increasing, decreasing, and mixed patterns in
+                  <strong>Pattern Detectives: The Missing Clues of Number Island</strong>.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap mb-3">
+                  <span class="badge rounded-pill bg-primary px-3 py-2 fs-6" id="cert-title">🥉 Junior Detective</span>
+                  <span class="badge rounded-pill bg-success px-3 py-2 fs-6">Final Score: <span id="cert-score">0</span> pts</span>
+                  <span class="badge rounded-pill bg-warning text-dark px-3 py-2 fs-6">Date: <span id="cert-date"></span></span>
+                </div>
+                <div class="row mt-4 pt-2">
+                  <div class="col-6">
+                    <div class="border-top border-dark mx-4 pt-1 fw-bold" id="cert-teacher">Teacher Name</div>
+                    <div class="small text-muted fw-bold">Grade 3 Mathematics Teacher</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="border-top border-dark mx-4 pt-1 fw-bold">Pattern Wizard Council</div>
+                    <div class="small text-muted fw-bold">Number Island Learning Academy</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 7: TEACHER DASHBOARD (ANALYTICS, EXPORTS & GOOGLE APPS SCRIPT)
+          ================================================================= -->
+          <section id="view-teacher" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 no-print">
+                <div>
+                  <h2 class="font-display fw-bold m-0 text-primary">👩‍🏫 Teacher Analytics &amp; Intervention Dashboard</h2>
+                  <p class="m-0 small fw-bold text-secondary">DepEd MATATAG Grade 3 Mathematics — Real-Time Learning Gap Detection &amp; Google Sheets Sync</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button type="button" class="btn-game btn-rose py-1 px-3" onclick="navigateTo('imip')">📊 Open IMIP</button>
+                  <button type="button" class="btn btn-sm btn-success fw-bold rounded-pill px-3" onclick="exportCSV()">📥 Export CSV</button>
+                  <button type="button" class="btn btn-sm btn-primary fw-bold rounded-pill px-3" onclick="exportExcel()">📊 Export Excel</button>
+                  <button type="button" class="btn btn-sm btn-danger fw-bold rounded-pill px-3" onclick="exportElementToPDF('teacher-report-area', 'Grade3_Teacher_Report.pdf', 'portrait')">📄 Export PDF</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Map</button>
+                </div>
+              </div>
+
+              <div id="teacher-report-area" class="d-flex flex-column gap-3">
+                <!-- KPI Cards -->
+                <div class="row g-2" id="teacher-kpi-row"></div>
+
+                <!-- Charts Row -->
+                <div class="row g-3">
+                  <div class="col-lg-7">
+                    <div class="p-3 bg-light rounded-4 border h-100">
+                      <h6 class="font-display fw-bold text-primary mb-2">📊 Mastery Rate by Pattern Type (%)</h6>
+                      <canvas id="chart-pattern-mastery" height="150"></canvas>
+                    </div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="p-3 bg-light rounded-4 border h-100">
+                      <h6 class="font-display fw-bold text-primary mb-2">🎯 Intervention Grouping</h6>
+                      <canvas id="chart-intervention-groups" height="150"></canvas>
+                      <div id="teacher-intervention-list" class="mt-2 small"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Learner Ranking & Section Summary Tables -->
+                <div class="row g-3">
+                  <div class="col-lg-8">
+                    <div class="p-3 bg-light rounded-4 border h-100">
+                      <h6 class="font-display fw-bold text-primary mb-2">📋 Learner Performance &amp; Auto-Detected Gaps</h6>
+                      <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle mb-0">
+                          <thead class="table-primary">
+                            <tr>
+                              <th>Learner</th>
+                              <th>Section</th>
+                              <th>Score</th>
+                              <th>Mastery</th>
+                              <th>Primary Gap</th>
+                              <th>Action</th>
+                            </tr>
+                          </thead>
+                          <tbody id="teacher-learners-tbody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div class="p-3 bg-light rounded-4 border h-100">
+                      <h6 class="font-display fw-bold text-primary mb-2">🏫 Section Performance Summary</h6>
+                      <div class="table-responsive">
+                        <table class="table table-sm align-middle fw-bold mb-0">
+                          <thead class="table-info">
+                            <tr>
+                              <th>Section</th>
+                              <th>Learners</th>
+                              <th>Avg Pts</th>
+                              <th>Mastery</th>
+                            </tr>
+                          </thead>
+                          <tbody id="teacher-section-tbody"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct Launch Documentation for Smart TVs (2–10m Classroom Setup) -->
+              <div class="p-3 rounded-4 border border-info bg-info bg-opacity-10 no-print">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                  <div>
+                    <h6 class="font-display fw-bold text-primary m-0">📺 How to Open Directly on a Smart TV (Direct Launch Instructions)</h6>
+                    <div class="small fw-bold text-secondary">Run Pattern Detectives as a standalone fullscreen web app on Smart TVs &amp; interactive displays (1366×768 up to 4K)</div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary fw-bold rounded-pill px-3" onclick="copyDirectLaunchChecklist()">📋 Copy Launch Guide</button>
+                </div>
+
+                <div class="row g-2 mb-2 small fw-semibold">
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">1</span>
+                      <div><strong>Upload all game files</strong> to <strong>GitHub Pages</strong>, <strong>Netlify</strong>, <strong>Vercel</strong>, <strong>Firebase Hosting</strong>, or a school web server.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">2</span>
+                      <div><strong>Generate a direct game URL</strong> such as <code>https://your-school-game.netlify.app</code> or <code>https://yourusername.github.io/grade3-math-game/</code>.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">3</span>
+                      <div><strong>Open that URL directly</strong> on the Smart TV browser instead of opening it inside Google Sites.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">4</span>
+                      <div><strong>Add the URL to the TV browser bookmarks or home screen</strong> for instant one-click classroom access.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">5</span>
+                      <div>On first launch, click the orange <strong>⛶ Fullscreen</strong> button (or press <strong>F</strong> on a connected keyboard).</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="launch-step-card h-100">
+                      <span class="launch-step-num">6</span>
+                      <div>The game <strong>automatically detects large-screen displays</strong>, optimizes text &amp; buttons for <strong>2–10 meter classroom viewing</strong>, and scales proportionally from <strong>1366×768 up to 4K TVs</strong>.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Google Sheets & Apps Script Cloud Sync Studio -->
+              <div class="p-3 rounded-4 border border-primary bg-light no-print">
+                <h6 class="font-display fw-bold text-primary mb-2">☁️ Google Sheets &amp; Apps Script Cloud Sync Studio</h6>
+                <div class="row g-2 align-items-end mb-2">
+                  <div class="col-md-8">
+                    <label class="form-label small fw-bold mb-1">Google Apps Script Web App URL (optional live sync to Google Sheets)</label>
+                    <input type="url" id="gas-url-input" class="form-control form-control-sm fw-bold" placeholder="https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec" />
+                  </div>
+                  <div class="col-md-4 d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-primary fw-bold flex-grow-1" onclick="saveGasUrl()">💾 Save URL</button>
+                    <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="syncAllToGoogleSheets()">☁️ Sync Now</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="small fw-bold text-dark">Google Apps Script (<code>Code.gs</code>) — Paste in Extensions → Apps Script to log records automatically</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 small fw-bold" onclick="copyTextFromId('gas-code-box')">📋 Copy Script</button>
+                  </div>
+                  <textarea id="gas-code-box" class="form-control font-monospace" rows="5" readonly style="font-size:11px;"></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               VIEW 8: AUTOMATIC IMIP DASHBOARD
+          ================================================================= -->
+          <section id="view-imip" class="game-view">
+            <div class="island-card d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 no-print">
+                <div>
+                  <h2 class="font-display fw-bold m-0 text-danger">📊 INDIVIDUAL MATHEMATICS INTERVENTION PLAN (IMIP)</h2>
+                  <p class="m-0 small fw-bold text-secondary">Auto-populated from learner gameplay analytics under Number and Algebra</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap align-items-center">
+                  <select id="imip-learner-select" class="form-select form-select-sm fw-bold" style="width:auto;" onchange="renderIMIPForm(this.value)"></select>
+                  <button type="button" class="btn-game btn-rose py-1 px-3" onclick="exportElementToPDF('imip-printable-sheet', 'Grade3_IMIP_Report.pdf', 'portrait')">📄 Export IMIP PDF</button>
+                  <button type="button" class="btn-game btn-sky py-1 px-3" onclick="window.print()">🖨️ Print</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('teacher')">👩‍🏫 Teacher</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="navigateTo('home')">⬅ Map</button>
+                </div>
+              </div>
+
+              <!-- Structured DepEd IMIP Form -->
+              <div id="imip-printable-sheet" class="imip-sheet">
+                <div class="text-center border-bottom border-2 border-dark pb-2 mb-3">
+                  <div class="small fw-bold">Department of Education • MATATAG Curriculum Monitoring Tool</div>
+                  <h4 class="font-display fw-bold m-0 text-uppercase" style="color:#0c4a6e;">
+                    INDIVIDUAL MATHEMATICS INTERVENTION PLAN (IMIP)
+                  </h4>
+                  <div class="small fw-bold text-secondary">Grade 3 Mathematics — Pattern Detectives Diagnostic &amp; Intervention Record</div>
+                </div>
+
+                <!-- Learner Info Table -->
+                <table class="imip-table mb-3">
+                  <tr>
+                    <th style="width:20%;">Learner's Name</th>
+                    <td style="width:30%;" id="imip-name" class="fw-bold"></td>
+                    <th style="width:20%;">Tutor / Teacher Name</th>
+                    <td style="width:30%;" id="imip-teacher"></td>
+                  </tr>
+                  <tr>
+                    <th>Grade Level</th>
+                    <td>Grade 3</td>
+                    <th>Section</th>
+                    <td id="imip-section"></td>
+                  </tr>
+                  <tr>
+                    <th>School Name</th>
+                    <td id="imip-school"></td>
+                    <th>Date Completed</th>
+                    <td id="imip-date"></td>
+                  </tr>
+                  <tr>
+                    <th>Learning Domain</th>
+                    <td class="fw-bold text-primary">Number and Algebra</td>
+                    <th>Overall Mastery &amp; Score</th>
+                    <td id="imip-score-summary" class="fw-bold"></td>
+                  </tr>
+                </table>
+
+                <!-- Competency, Gaps & Notes Table -->
+                <table class="imip-table mb-3">
+                  <thead>
+                    <tr>
+                      <th style="width:33%;">Identified Learning Gaps</th>
+                      <th style="width:34%;">Target Skills / Competencies (MATATAG)</th>
+                      <th style="width:33%;">Tutor Notes &amp; Observations</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td id="imip-gaps-cell"></td>
+                      <td id="imip-skills-cell"></td>
+                      <td id="imip-notes-cell"></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- Skill Breakdown Progress Table -->
+                <table class="imip-table mb-3">
+                  <thead>
+                    <tr>
+                      <th>Pattern Competency Area</th>
+                      <th>Attempts</th>
+                      <th>Correct</th>
+                      <th>Accuracy</th>
+                      <th>Intervention Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="imip-breakdown-tbody"></tbody>
+                </table>
+
+                <!-- Signatures -->
+                <div class="row mt-4 pt-2 text-center small fw-bold">
+                  <div class="col-4">
+                    <div class="border-top border-dark mx-3 pt-1" id="imip-sig-teacher">Teacher / Tutor</div>
+                    <div class="text-muted">Prepared by</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="border-top border-dark mx-3 pt-1">Parent / Guardian</div>
+                    <div class="text-muted">Noted &amp; Supported by</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="border-top border-dark mx-3 pt-1">School Head / Math Coordinator</div>
+                    <div class="text-muted">Verified by</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===================================================================
+             MODAL 1: LEARNER REGISTRATION SYSTEM (SCALED INSIDE #tv-stage)
+        =================================================================== -->
+        <div id="modal-register" class="custom-modal-backdrop no-print" role="dialog" aria-modal="true">
+          <div class="custom-modal-box animate__animated animate__zoomIn animate__faster">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4 class="font-display fw-bold m-0 text-primary">🕵️ Pattern Detective Registration</h4>
+              <button type="button" class="btn-close" onclick="closeModal('modal-register')" aria-label="Close"></button>
+            </div>
+            <p class="small fw-bold text-secondary mb-3">
+              Enter your details to begin exploring Number Island and record your Grade 3 Math progress!
+            </p>
+
+            <form id="registration-form" onsubmit="submitRegistration(event)" novalidate>
+              <div class="mb-2">
+                <label class="form-label fw-bold small mb-1">Complete Name <span class="text-danger">*</span></label>
+                <input type="text" id="reg-name" class="form-control fw-bold rounded-3" placeholder="e.g., Juan Dela Cruz" required />
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label fw-bold small mb-1">Section <span class="text-danger">*</span></label>
+                  <input type="text" id="reg-section" class="form-control fw-bold rounded-3" placeholder="e.g., Grade 3 - Sampaguita" required />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-bold small mb-1">Teacher Name <span class="text-danger">*</span></label>
+                  <input type="text" id="reg-teacher" class="form-control fw-bold rounded-3" placeholder="e.g., Ma'am Maria Santos" required />
+                </div>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-7">
+                  <label class="form-label fw-bold small mb-1">School Name <span class="text-danger">*</span></label>
+                  <input type="text" id="reg-school" class="form-control fw-bold rounded-3" placeholder="e.g., Rizal Elementary School" required />
+                </div>
+                <div class="col-5">
+                  <label class="form-label fw-bold small mb-1">Date (Auto-Generated)</label>
+                  <input type="text" id="reg-date" class="form-control fw-bold rounded-3 bg-light" readonly />
+                </div>
+              </div>
+
+              <div id="reg-error" class="alert alert-danger py-2 px-3 small fw-bold d-none"></div>
+
+              <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn btn-outline-secondary rounded-pill fw-bold px-3" onclick="closeModal('modal-register')">Cancel</button>
+                <button type="submit" class="btn-game btn-emerald px-4">🚀 Start My Mission!</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             MODAL 2: AUDIO, MUSIC & CLASSROOM TEACHER VOICE STUDIO (SCALED)
+        =================================================================== -->
+        <div id="modal-audio" class="custom-modal-backdrop no-print" role="dialog" aria-modal="true">
+          <div class="custom-modal-box animate__animated animate__zoomIn animate__faster">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4 class="font-display fw-bold m-0 text-primary">🎵 Audio &amp; Classroom Teacher Voice Studio</h4>
+              <button type="button" class="btn-close" onclick="closeModal('modal-audio')" aria-label="Close"></button>
+            </div>
+
+            <!-- Background Music Controls -->
+            <div class="p-3 bg-light rounded-4 border mb-3">
+              <h6 class="font-display fw-bold text-primary mb-2">🎶 Background Music &amp; Sound Effects</h6>
+              <div class="row g-2 align-items-center mb-2">
+                <div class="col-7">
+                  <select id="music-theme-select" class="form-select form-select-sm fw-bold" onchange="AudioEngine.setTheme(this.value)">
+                    <option value="mystery">🕵️ Mystery Adventure Theme</option>
+                    <option value="treasure">🎁 Treasure Hunt Theme</option>
+                    <option value="puzzle">🧩 Pattern Puzzle Music</option>
+                    <option value="victory">🏆 Victory Theme</option>
+                    <option value="relax">🌿 Relaxing Learning Music</option>
+                  </select>
+                </div>
+                <div class="col-5 d-flex gap-1">
+                  <button type="button" id="btn-music-toggle" class="btn btn-sm btn-secondary fw-bold flex-grow-1" onclick="AudioEngine.toggleMusic()">▶ Music OFF</button>
+                  <button type="button" id="btn-mute-toggle" class="btn btn-sm btn-outline-danger fw-bold" onclick="AudioEngine.toggleMute()">🔊</button>
+                </div>
+              </div>
+              <label class="form-label small fw-bold mb-0">Master Volume: <span id="vol-label">75%</span></label>
+              <input type="range" id="volume-slider" class="form-range" min="0" max="100" value="75" oninput="AudioEngine.setVolume(this.value)" />
+            </div>
+
+            <!-- Classroom Teacher AI Voice Engine -->
+            <div class="p-3 bg-light rounded-4 border mb-3">
+              <h6 class="font-display fw-bold text-success mb-2">🎙️ Classroom Teacher AI Voice Engine</h6>
+              <div class="row g-2 align-items-center mb-2">
+                <div class="col-7">
+                  <select id="voice-profile-select" class="form-select form-select-sm fw-bold" onchange="VoiceEngine.setProfile(this.value)">
+                    <option value="female">👩‍🏫 Female Teacher Voice</option>
+                    <option value="male">👨‍🏫 Male Teacher Voice</option>
+                    <option value="filipino">🇵🇭 Filipino Teacher Voice</option>
+                    <option value="english">🌐 English Teacher Voice</option>
+                  </select>
+                </div>
+                <div class="col-5 d-flex gap-1">
+                  <button type="button" id="btn-voice-toggle" class="btn btn-sm btn-primary fw-bold flex-grow-1" onclick="VoiceEngine.toggleEnabled()">🎙️ Voice ON</button>
+                  <button type="button" class="btn btn-sm btn-outline-success fw-bold" onclick="VoiceEngine.testVoice()">Test</button>
+                </div>
+              </div>
+              <div class="small text-muted fw-semibold">
+                Pattern-to-Speech converts clues like <code>1a, 1b, 2a</code> into <em>"One A, One B, Two A"</em>!
+              </div>
+            </div>
+
+            <!-- Optional Teacher Custom Audio Recording (MediaRecorder API) -->
+            <div class="p-3 bg-light rounded-4 border mb-3">
+              <h6 class="font-display fw-bold text-danger mb-1">🎤 Optional Teacher Voice Recording</h6>
+              <p class="small text-secondary fw-semibold mb-2">Record or upload your own warm classroom instruction to replace AI narration:</p>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <button type="button" id="btn-rec-start" class="btn btn-sm btn-danger fw-bold rounded-pill" onclick="TeacherRecorder.start()">⏺ Record</button>
+                <button type="button" id="btn-rec-stop" class="btn btn-sm btn-dark fw-bold rounded-pill" onclick="TeacherRecorder.stop()" disabled>⏹ Stop</button>
+                <button type="button" id="btn-rec-play" class="btn btn-sm btn-success fw-bold rounded-pill" onclick="TeacherRecorder.play()" disabled>▶ Play Recording</button>
+                <button type="button" id="btn-rec-clear" class="btn btn-sm btn-outline-secondary fw-bold rounded-pill" onclick="TeacherRecorder.clear()" disabled>🗑 Clear</button>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-bold mb-1">Or Upload Custom Audio (.mp3, .wav, .ogg)</label>
+                <input type="file" accept="audio/*" class="form-control form-control-sm" onchange="TeacherRecorder.handleUpload(event)" />
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="use-custom-audio-toggle" onchange="TeacherRecorder.useCustom = this.checked" />
+                <label class="form-check-label small fw-bold" for="use-custom-audio-toggle">Play teacher recording instead of AI voice for instructions</label>
+              </div>
+              <div id="rec-status" class="small fw-bold text-primary mt-1"></div>
+            </div>
+
+            <div class="text-end">
+              <button type="button" class="btn-game btn-sky px-4" onclick="closeModal('modal-audio')">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             MODAL 3: HOW TO OPEN DIRECTLY — SMART TV DIRECT LAUNCH GUIDE
+        =================================================================== -->
+        <div id="modal-tv-guide" class="custom-modal-backdrop no-print" role="dialog" aria-modal="true">
+          <div class="custom-modal-box animate__animated animate__zoomIn animate__faster" style="max-width:720px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4 class="font-display fw-bold m-0 text-primary">📺 How to Open Directly on a Smart TV</h4>
+              <button type="button" class="btn-close" onclick="closeModal('modal-tv-guide')" aria-label="Close"></button>
+            </div>
+            <p class="small fw-bold text-secondary mb-3">
+              Launch <strong>Pattern Detectives</strong> directly as a standalone fullscreen web app optimized for 16:9 Smart TVs, interactive flat panels, and classroom viewing distances of <strong>2–10 meters</strong>.
+            </p>
+
+            <!-- Live Display & Smart TV Auto-Detection Status -->
+            <div class="p-2 px-3 rounded-4 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background:#f0f9ff; border:2px solid #7dd3fc;">
+              <div class="small fw-bold text-dark">
+                🖥️ Detected Display: <span id="diag-device-type" class="text-primary">Checking...</span>
+                &nbsp;|&nbsp; Resolution: <span id="diag-resolution" class="text-success">—</span>
+                &nbsp;|&nbsp; Scale: <span id="diag-scale" class="text-primary">—</span>
+              </div>
+              <span id="diag-distance-badge" class="badge rounded-pill bg-success px-3 py-1">2–10m TV Layout Active</span>
+            </div>
+
+            <!-- 6-Step Direct Launch Documentation -->
+            <div class="d-flex flex-column gap-2 mb-3 small fw-semibold">
+              <div class="launch-step-card">
+                <span class="launch-step-num">1</span>
+                <div>Upload all game files to <strong>GitHub Pages</strong>, <strong>Netlify</strong>, <strong>Vercel</strong>, <strong>Firebase Hosting</strong>, or a web server.</div>
+              </div>
+              <div class="launch-step-card">
+                <span class="launch-step-num">2</span>
+                <div>
+                  Generate a direct game URL such as:<br />
+                  <code class="fw-bold">https://your-school-game.netlify.app</code> &nbsp;or&nbsp;
+                  <code class="fw-bold">https://yourusername.github.io/grade3-math-game/</code>
+                </div>
+              </div>
+              <div class="launch-step-card">
+                <span class="launch-step-num">3</span>
+                <div>Open that URL <strong>directly on the Smart TV browser</strong> instead of opening it inside Google Sites.</div>
+              </div>
+              <div class="launch-step-card">
+                <span class="launch-step-num">4</span>
+                <div>Add the URL to the <strong>TV browser bookmarks or home screen</strong> for one-click classroom access.</div>
+              </div>
+              <div class="launch-step-card">
+                <span class="launch-step-num">5</span>
+                <div>On first launch, click the <strong>⛶ Fullscreen</strong> button (or press <strong>F</strong> on a wireless keyboard).</div>
+              </div>
+              <div class="launch-step-card">
+                <span class="launch-step-num">6</span>
+                <div>Ensure the game <strong>automatically scales to fill the entire TV screen</strong> (<code>100vw × 100vh</code>) and adapts cleanly from <strong>1366×768 up to 4K (3840×2160)</strong> for <strong>2–10 meter</strong> classroom visibility.</div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold px-3" onclick="copyDirectLaunchChecklist()">
+                📋 Copy Instructions
+              </button>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn-game btn-amber py-1 px-3" style="font-size:14px;" onclick="closeModal('modal-tv-guide'); toggleFullscreen();">
+                  ⛶ Go Fullscreen Now
+                </button>
+                <button type="button" class="btn-game btn-sky py-1 px-4" style="font-size:14px;" onclick="closeModal('modal-tv-guide')">
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CURRICULUM DATA, LEVELS & IN-MEMORY DATABASE
+    ========================================================================= */
+    const TEACHER_PIN = "1234";
+
+    const RANKS = [
+      { min: 0, title: "🥉 Junior Detective", desc: "Begins exploring Number Island" },
+      { min: 100, title: "🥈 Pattern Explorer", desc: "Solves repeating & growing clues" },
+      { min: 250, title: "🥇 Pattern Expert", desc: "Masters mixed number & symbol rules" },
+      { min: 450, title: "🏆 Pattern Champion", desc: "Conquers advanced sequences" },
+      { min: 650, title: "👑 Master Pattern Detective", desc: "Restored the Pattern Crystal!" }
+    ];
+
+    const BADGES = [
+      { id: "forest", icon: "🌲", name: "Forest Tracker", desc: "Complete Level 1: Repetition Forest" },
+      { id: "mountain", icon: "🏔️", name: "Mountain Climber", desc: "Complete Level 2: Increasing Mountain" },
+      { id: "cave", icon: "💎", name: "Cave Crystal Finder", desc: "Complete Level 3: Decreasing Cave" },
+      { id: "jungle", icon: "🏅", name: "Jungle Detective", desc: "Complete Level 4: Mixed Pattern Jungle" },
+      { id: "master", icon: "🧭", name: "Rule Explainer", desc: "Complete Level 5: Pattern Master Challenge" },
+      { id: "boss", icon: "👑", name: "Crystal Restorer", desc: "Defeat the Pattern Wizard Boss Battle" }
+    ];
+
+    const SKILL_META = {
+      repeating: {
+        label: "Repeating Patterns",
+        gapText: "Difficulty identifying repeating patterns.",
+        targetSkill: "Determine missing terms in repeating patterns.",
+        tutorNote: "Requires guided practice with repeating patterns using concrete visual blocks."
+      },
+      increasing: {
+        label: "Increasing Patterns",
+        gapText: "Difficulty identifying increasing patterns.",
+        targetSkill: "Determine missing terms in increasing patterns.",
+        tutorNote: "Needs support identifying increasing sequences and constant skip-counting intervals."
+      },
+      decreasing: {
+        label: "Decreasing Patterns",
+        gapText: "Difficulty identifying decreasing patterns.",
+        targetSkill: "Determine missing terms in decreasing patterns.",
+        tutorNote: "Requires scaffolded backward skip-counting practice for decreasing sequences."
+      },
+      mixed: {
+        label: "Mixed Patterns (Repeating + Inc/Dec)",
+        gapText: "Difficulty completing mixed patterns.",
+        targetSkill: "Extend and complete number and symbol patterns with mixed components.",
+        tutorNote: "Requires intervention for mixed patterns by tracking number and symbol rules separately."
+      },
+      multiple: {
+        label: "Multiple Missing Terms",
+        gapText: "Difficulty determining multiple missing terms.",
+        targetSkill: "Determine two or more consecutive missing terms in a sequence.",
+        tutorNote: "Needs step-by-step chunking practice when solving multiple missing terms."
+      },
+      rule: {
+        label: "Explaining Pattern Rules",
+        gapText: "Difficulty explaining pattern rules.",
+        targetSkill: "Recognize and articulate pattern rules clearly.",
+        tutorNote: "Encourage verbalizing what repeats, increases, or decreases before answering."
+      }
+    };
+
+    // DepEd MATATAG Grade 3 Mathematics Aligned Levels (Number & Algebra)
+    const LEVELS = [
+      {
+        id: 1,
+        short: "L1: Forest",
+        title: "Level 1: Repetition Forest",
+        category: "repeating",
+        badgeId: "forest",
+        theme: "mystery",
+        basePoints: 10,
+        rewardLabel: "⭐ 10 pts / clue",
+        questions: [
+          {
+            instruction: "Find the missing symbol in this repeating forest pattern:",
+            terms: ["🐝", "🌸", "🐝", "🌸", "🐝", "__"],
+            answer: "🌸",
+            choices: ["🌸", "🐝", "🍀", "⭐"],
+            hint: "Watch the pair repeat: bee, flower, bee, flower...",
+            rule: "Alternating repeating pattern (ABAB: 🐝, 🌸)"
+          },
+          {
+            instruction: "Complete the repeating number-letter clue:",
+            terms: ["1a", "1b", "1c", "1a", "1b", "__"],
+            answer: "1c",
+            choices: ["1c", "2a", "1a", "1d"],
+            hint: "The group '1a, 1b, 1c' repeats again!",
+            rule: "Three-term repeating group (1a, 1b, 1c)"
+          },
+          {
+            instruction: "What comes next in this repeating star clue?",
+            terms: ["5★", "4★", "3★", "5★", "4★", "3★", "__"],
+            answer: "5★",
+            choices: ["5★", "2★", "4★", "6★"],
+            hint: "After 3★, the cycle starts back at 5★!",
+            rule: "Repeating decreasing block (5★, 4★, 3★)"
+          },
+          {
+            instruction: "Find the missing number in this repeating cycle:",
+            terms: ["100", "90", "80", "100", "90", "80", "__"],
+            answer: "100",
+            choices: ["100", "70", "90", "80"],
+            hint: "Look at the trio: 100, 90, 80 — then it repeats!",
+            rule: "Repeating block of 100, 90, 80"
+          },
+          {
+            instruction: "Which triangle clue comes next?",
+            terms: ["2△", "4△", "6△", "2△", "4△", "6△", "__"],
+            answer: "2△",
+            choices: ["2△", "8△", "4△", "6△"],
+            hint: "The group 2△, 4△, 6△ starts all over again.",
+            rule: "Repeating group (2△, 4△, 6△)"
+          }
+        ]
+      },
+      {
+        id: 2,
+        short: "L2: Mountain",
+        title: "Level 2: Increasing Mountain",
+        category: "increasing",
+        badgeId: "mountain",
+        theme: "treasure",
+        basePoints: 20,
+        rewardLabel: "⭐ 20 pts / clue",
+        questions: [
+          {
+            instruction: "Climb the mountain by finding the next increasing number:",
+            terms: ["2", "4", "6", "8", "__"],
+            answer: "10",
+            choices: ["10", "9", "12", "11"],
+            hint: "Add 2 to each number as you climb!",
+            rule: "Increasing by +2 each step"
+          },
+          {
+            instruction: "Both the letter and number are growing! What is next?",
+            terms: ["A1", "B2", "C3", "D4", "__"],
+            answer: "E5",
+            choices: ["E5", "E4", "D5", "F6"],
+            hint: "Next letter after D is E, and next number after 4 is 5!",
+            rule: "Letter moves forward (+1) and number increases by +1"
+          },
+          {
+            instruction: "Skip-count upward to unlock the mountain trail:",
+            terms: ["5", "10", "15", "20", "__"],
+            answer: "25",
+            choices: ["25", "22", "30", "24"],
+            hint: "Count by 5s: 5, 10, 15, 20...",
+            rule: "Increasing by +5 each step"
+          },
+          {
+            instruction: "Find the missing triangle term going up:",
+            terms: ["2△", "4△", "6△", "8△", "__"],
+            answer: "10△",
+            choices: ["10△", "9△", "12△", "7△"],
+            hint: "The triangle stays the same while the number adds 2!",
+            rule: "Number increases by +2 with repeating △ symbol"
+          },
+          {
+            instruction: "What number belongs in the empty mountain step?",
+            terms: ["12", "15", "18", "__", "24"],
+            answer: "21",
+            choices: ["21", "20", "22", "19"],
+            hint: "Add 3 to 18 to find the middle missing clue!",
+            rule: "Increasing by +3 each step"
+          }
+        ]
+      },
+      {
+        id: 3,
+        short: "L3: Cave",
+        title: "Level 3: Decreasing Cave",
+        category: "decreasing",
+        badgeId: "cave",
+        theme: "mystery",
+        basePoints: 20,
+        rewardLabel: "💎 Crystal Piece",
+        questions: [
+          {
+            instruction: "Follow the cave crystals counting backward by 5:",
+            terms: ["50", "45", "40", "35", "__"],
+            answer: "30",
+            choices: ["30", "25", "32", "34"],
+            hint: "Subtract 5 from 35!",
+            rule: "Decreasing by -5 each step"
+          },
+          {
+            instruction: "The stars are counting down! Find the missing star:",
+            terms: ["9★", "8★", "7★", "__"],
+            answer: "6★",
+            choices: ["6★", "5★", "10★", "7★"],
+            hint: "Subtract 1 from 7 and keep the ★!",
+            rule: "Decreasing by -1 with repeating ★"
+          },
+          {
+            instruction: "Count down by tens inside the glowing cave:",
+            terms: ["100", "90", "80", "70", "__"],
+            answer: "60",
+            choices: ["60", "50", "65", "75"],
+            hint: "Subtract 10 from 70.",
+            rule: "Decreasing by -10 each step"
+          },
+          {
+            instruction: "Find the missing decreasing number in the middle:",
+            terms: ["24", "21", "18", "__", "12"],
+            answer: "15",
+            choices: ["15", "16", "14", "17"],
+            hint: "Each number drops by 3: 18 minus 3 = ?",
+            rule: "Decreasing by -3 each step"
+          },
+          {
+            instruction: "Count down by 2 with the diamond symbol:",
+            terms: ["20◆", "18◆", "16◆", "14◆", "__"],
+            answer: "12◆",
+            choices: ["12◆", "10◆", "13◆", "15◆"],
+            hint: "Subtract 2 from 14 and keep ◆.",
+            rule: "Decreasing by -2 with repeating ◆"
+          }
+        ]
+      },
+      {
+        id: 4,
+        short: "L4: Jungle",
+        title: "Level 4: Mixed Pattern Jungle",
+        category: "mixed",
+        badgeId: "jungle",
+        theme: "puzzle",
+        basePoints: 25,
+        rewardLabel: "🏅 Detective Badge",
+        questions: [
+          {
+            instruction: "Letters repeat (a, b, c) while numbers increase! Find the next term:",
+            terms: ["1a", "1b", "1c", "2a", "2b", "2c", "__"],
+            answer: "3a",
+            choices: ["3a", "2d", "3b", "1a"],
+            hint: "After 2c, the number grows to 3 and letters restart at 'a'!",
+            rule: "Repeating letters (a, b, c) + increasing number (+1 per group)"
+          },
+          {
+            instruction: "Look closely at this repeating-increasing star cycle:",
+            terms: ["2★", "4★", "6★", "2★", "4★", "__"],
+            answer: "6★",
+            choices: ["6★", "8★", "2★", "5★"],
+            hint: "Inside each group it increases by 2 (2, 4, 6), then repeats!",
+            rule: "Repeating cycle of an increasing pattern (+2: 2★, 4★, 6★)"
+          },
+          {
+            instruction: "Letters repeat A, B, C while numbers keep increasing by 1:",
+            terms: ["A1", "B2", "C3", "A4", "B5", "C6", "__"],
+            answer: "A7",
+            choices: ["A7", "D7", "B7", "A6"],
+            hint: "After C comes A again, and after 6 comes 7!",
+            rule: "Repeating letters (A, B, C) + continuously increasing numbers (+1)"
+          },
+          {
+            instruction: "Find the next clue where shapes repeat and numbers decrease:",
+            terms: ["10●", "9▲", "8●", "7▲", "__"],
+            answer: "6●",
+            choices: ["6●", "6▲", "5●", "8●"],
+            hint: "Numbers go down by 1 (10, 9, 8, 7, 6) and shapes alternate ●, ▲!",
+            rule: "Decreasing number (-1) + repeating shapes (●, ▲)"
+          },
+          {
+            instruction: "Complete this mixed repeating and decreasing cycle:",
+            terms: ["100", "90", "80", "100", "90", "__"],
+            answer: "80",
+            choices: ["80", "70", "100", "85"],
+            hint: "Each group counts down 100, 90, 80, then repeats.",
+            rule: "Repeating decreasing sequence (100, 90, 80)"
+          }
+        ]
+      },
+      {
+        id: 5,
+        short: "L5: Master",
+        title: "Level 5: Pattern Master Challenge",
+        category: "multiple_rule",
+        badgeId: "master",
+        theme: "puzzle",
+        basePoints: 30,
+        rewardLabel: "🧭 Master Compass",
+        questions: [
+          {
+            instruction: "Determine the NEXT THREE missing terms!",
+            terms: ["1a", "1b", "1c", "2a", "2b", "2c", "__", "__", "__"],
+            answer: "3a, 3b, 3c",
+            choices: ["3a, 3b, 3c", "2d, 2e, 2f", "3c, 3b, 3a", "1a, 1b, 1c"],
+            hint: "The next group uses number 3 with letters a, b, c!",
+            rule: "Letters repeat (a, b, c) while the group number increases by 1",
+            skillTag: "multiple"
+          },
+          {
+            instruction: "Determine the next TWO missing terms:",
+            terms: ["A1", "B2", "C3", "A4", "B5", "__", "__"],
+            answer: "C6, A7",
+            choices: ["C6, A7", "C6, D7", "A6, B7", "C5, A6"],
+            hint: "After B5 comes C6, then letters restart at A with 7!",
+            rule: "Letters repeat (A, B, C) while numbers increase by 1",
+            skillTag: "multiple"
+          },
+          {
+            instruction: "EXPLAIN THE RULE: What rule makes 1a, 1b, 1c, 2a, 2b, 2c, 3a?",
+            terms: ["1a", "1b", "1c", "2a", "2b", "2c", "3a"],
+            answer: "Letters repeat a-b-c while the number increases by 1 each group",
+            choices: [
+              "Letters repeat a-b-c while the number increases by 1 each group",
+              "Both numbers and letters decrease by 2",
+              "Only letters repeat and numbers never change",
+              "Numbers double every single term"
+            ],
+            hint: "Notice how a, b, c repeats and 1 becomes 2, then 3!",
+            rule: "Repeating letters + increasing group number",
+            isRuleQuestion: true,
+            skillTag: "rule"
+          },
+          {
+            instruction: "EXPLAIN THE RULE: What rule makes 50★, 45●, 40★, 35●, 30★?",
+            terms: ["50★", "45●", "40★", "35●", "30★"],
+            answer: "Numbers decrease by 5 while symbols repeat ★, ●",
+            choices: [
+              "Numbers decrease by 5 while symbols repeat ★, ●",
+              "Numbers increase by 5 while symbols stay ★",
+              "Numbers repeat 50, 45, 40 over and over",
+              "Numbers decrease by 10 every term"
+            ],
+            hint: "Compare 50 → 45 → 40 → 35 → 30 and watch ★, ●!",
+            rule: "Decreasing by -5 with alternating repeating symbols",
+            isRuleQuestion: true,
+            skillTag: "rule"
+          },
+          {
+            instruction: "Determine the TWO missing terms to master Level 5:",
+            terms: ["100", "90", "80", "100", "90", "__", "__"],
+            answer: "80, 100",
+            choices: ["80, 100", "80, 70", "70, 60", "100, 90"],
+            hint: "Finish the 100-90-80 group with 80, then start the next group at 100!",
+            rule: "Repeating decreasing trio (100, 90, 80)",
+            skillTag: "multiple"
+          }
+        ]
+      },
+      {
+        id: 6,
+        short: "👑 Boss",
+        title: "FINAL BOSS: Restore the Pattern Crystal",
+        category: "boss",
+        badgeId: "boss",
+        theme: "victory",
+        basePoints: 40,
+        rewardLabel: "👑 Master Detective",
+        questions: [
+          {
+            instruction: "Crystal Fragment 1/6 (Number Pattern): Find the missing clue!",
+            terms: ["15", "20", "25", "30", "__"],
+            answer: "35",
+            choices: ["35", "32", "40", "34"],
+            hint: "Count upward by 5s!",
+            rule: "Increasing by +5",
+            skillTag: "increasing"
+          },
+          {
+            instruction: "Crystal Fragment 2/6 (Letter-Number Mixed): Restore the shard!",
+            terms: ["A1", "B2", "C3", "A4", "B5", "C6", "__"],
+            answer: "A7",
+            choices: ["A7", "D7", "C7", "A8"],
+            hint: "Letters repeat A-B-C and numbers add 1!",
+            rule: "Repeating A-B-C + increasing numbers",
+            skillTag: "mixed"
+          },
+          {
+            instruction: "Crystal Fragment 3/6 (Symbol Pattern): Find the next crystal symbol!",
+            terms: ["2△", "4△", "6△", "2△", "4△", "__"],
+            answer: "6△",
+            choices: ["6△", "8△", "2△", "5△"],
+            hint: "Complete the repeating group 2△, 4△, 6△!",
+            rule: "Repeating increasing group (+2 with △)",
+            skillTag: "repeating"
+          },
+          {
+            instruction: "Crystal Fragment 4/6 (Decreasing Pattern): Unlock the 4th shard!",
+            terms: ["80", "72", "64", "56", "__"],
+            answer: "48",
+            choices: ["48", "50", "46", "52"],
+            hint: "Subtract 8 each time: 56 minus 8 = ?",
+            rule: "Decreasing by -8",
+            skillTag: "decreasing"
+          },
+          {
+            instruction: "Crystal Fragment 5/6 (Multiple Missing Terms): Solve BOTH blanks!",
+            terms: ["1a", "1b", "2a", "2b", "3a", "__", "__"],
+            answer: "3b, 4a",
+            choices: ["3b, 4a", "3c, 4a", "3b, 3c", "4a, 4b"],
+            hint: "Finish group 3 with 3b, then start group 4 with 4a!",
+            rule: "Repeating a-b + increasing number",
+            skillTag: "multiple"
+          },
+          {
+            instruction: "FINAL FRAGMENT 6/6 (Wizard Rule Challenge): Explain the rule!",
+            terms: ["5★", "4★", "3★", "5★", "4★", "3★"],
+            answer: "Decreases by 1 from 5★ to 3★, then repeats the same group",
+            choices: [
+              "Decreases by 1 from 5★ to 3★, then repeats the same group",
+              "Increases by 1 every step forever",
+              "Decreases by 2 and changes shapes",
+              "Stays on 5★ without changing"
+            ],
+            hint: "Look at how 5★, 4★, 3★ goes down by 1 and then starts over!",
+            rule: "Repeating and decreasing components",
+            isRuleQuestion: true,
+            skillTag: "rule"
+          }
+        ]
+      }
+    ];
+
+    const todayFormatted = new Date().toLocaleDateString("en-PH", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+    // In-memory application state with sample Grade 3 records
+    const AppState = {
+      gasUrl: "",
+      currentLearner: null,
+      pendingLevelId: null,
+      records: [
+        {
+          id: "sample-1",
+          name: "Maria Clara Reyes",
+          section: "Grade 3 - Sampaguita",
+          teacher: "Ma'am Elena Cruz",
+          school: "Number Island Elementary School",
+          date: todayFormatted,
+          score: 710,
+          crystals: 6,
+          completedLevels: [1, 2, 3, 4, 5, 6],
+          badges: ["forest", "mountain", "cave", "jungle", "master", "boss"],
+          stats: {
+            repeating: { attempts: 6, correct: 6 },
+            increasing: { attempts: 6, correct: 6 },
+            decreasing: { attempts: 6, correct: 6 },
+            mixed: { attempts: 6, correct: 5 },
+            multiple: { attempts: 4, correct: 4 },
+            rule: { attempts: 3, correct: 3 }
+          }
+        },
+        {
+          id: "sample-2",
+          name: "Mateo Gabriel Santos",
+          section: "Grade 3 - Sampaguita",
+          teacher: "Ma'am Elena Cruz",
+          school: "Number Island Elementary School",
+          date: todayFormatted,
+          score: 340,
+          crystals: 3,
+          completedLevels: [1, 2, 3],
+          badges: ["forest", "mountain", "cave"],
+          stats: {
+            repeating: { attempts: 5, correct: 5 },
+            increasing: { attempts: 5, correct: 4 },
+            decreasing: { attempts: 5, correct: 3 },
+            mixed: { attempts: 5, correct: 2 },
+            multiple: { attempts: 3, correct: 1 },
+            rule: { attempts: 2, correct: 1 }
+          }
+        },
+        {
+          id: "sample-3",
+          name: "Sofia Mae Villanueva",
+          section: "Grade 3 - Narra",
+          teacher: "Sir Miguel Bautista",
+          school: "Number Island Elementary School",
+          date: todayFormatted,
+          score: 185,
+          crystals: 1,
+          completedLevels: [1],
+          badges: ["forest"],
+          stats: {
+            repeating: { attempts: 5, correct: 3 },
+            increasing: { attempts: 5, correct: 2 },
+            decreasing: { attempts: 5, correct: 2 },
+            mixed: { attempts: 4, correct: 1 },
+            multiple: { attempts: 3, correct: 1 },
+            rule: { attempts: 2, correct: 0 }
+          }
+        }
+      ],
+      play: {
+        levelId: 1,
+        qIndex: 0,
+        streak: 0,
+        roundCorrect: 0,
+        answered: false,
+        startTime: 0,
+        timerInterval: null,
+        bossShards: 0
+      },
+      lab: {
+        current: null,
+        answered: false
+      },
+      charts: {
+        mastery: null,
+        groups: null
+      }
+    };
+
+    /* =========================================================================
+       SWEETALERT2 HELPER (SCALES CLEANLY INSIDE #tv-stage & FULLSCREEN)
+    ========================================================================= */
+    function showSwal(options) {
+      const stageTarget = document.getElementById("tv-stage") || document.body;
+      return Swal.fire(Object.assign({
+        target: stageTarget,
+        heightAuto: false,
+        confirmButtonColor: "#0284c7"
+      }, options));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createBlankLearner(info) {
+      return {
+        id: "learner-" + Date.now(),
+        name: info.name,
+        section: info.section,
+        teacher: info.teacher,
+        school: info.school,
+        date: info.date,
+        score: 0,
+        crystals: 0,
+        completedLevels: [],
+        badges: [],
+        stats: {
+          repeating: { attempts: 0, correct: 0 },
+          increasing: { attempts: 0, correct: 0 },
+          decreasing: { attempts: 0, correct: 0 },
+          mixed: { attempts: 0, correct: 0 },
+          multiple: { attempts: 0, correct: 0 },
+          rule: { attempts: 0, correct: 0 }
+        }
+      };
+    }
+
+    function getRankForScore(score, hasBossBadge) {
+      if (hasBossBadge || score >= 650) return RANKS[4];
+      for (let i = RANKS.length - 1; i >= 0; i--) {
+        if (score >= RANKS[i].min) return RANKS[i];
+      }
+      return RANKS[0];
+    }
+
+    function getLearnerAccuracy(learner) {
+      if (!learner || !learner.stats) return 0;
+      let attempts = 0;
+      let correct = 0;
+      Object.values(learner.stats).forEach(s => {
+        attempts += s.attempts;
+        correct += s.correct;
+      });
+      return attempts === 0 ? 0 : Math.round((correct / attempts) * 100);
+    }
+
+    /* =========================================================================
+       2. AUDIO SYSTEM (TONE.JS SYNTHESIZED MUSIC & 8 SOUND EFFECTS)
+    ========================================================================= */
+    const AudioEngine = {
+      musicOn: false,
+      muted: false,
+      volume: 0.75,
+      theme: "mystery",
+      seq: null,
+      synth: null,
+      sfxSynth: null,
+
+      themes: {
+        mystery: ["C4", "E4", "G4", "A4", "G4", "E4", "D4", "B3"],
+        treasure: ["C5", "G4", "E4", "G4", "A4", "G4", "F4", "E4"],
+        puzzle: ["D4", "F4", "A4", "C5", "A4", "F4", "E4", "G4"],
+        victory: ["C5", "E5", "G5", "C6", "G5", "E5", "F5", "G5"],
+        relax: ["C4", "G4", "E4", "B4", "A4", "E4", "F4", "C4"]
+      },
+
+      async ensureStarted() {
+        try {
+          if (typeof Tone === "undefined") return false;
+          if (Tone.context.state !== "running") {
+            await Tone.start();
+          }
+          if (!this.synth) {
+            this.synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "triangle" },
+              envelope: { attack: 0.04, decay: 0.2, sustain: 0.25, release: 0.6 }
+            }).toDestination();
+            this.synth.volume.value = -16;
+          }
+          if (!this.sfxSynth) {
+            this.sfxSynth = new Tone.Synth({
+              oscillator: { type: "sine" },
+              envelope: { attack: 0.01, decay: 0.15, sustain: 0.1, release: 0.25 }
+            }).toDestination();
+            this.sfxSynth.volume.value = -8;
+          }
+          this.applyVolume();
+          return true;
+        } catch {
+          return false;
+        }
+      },
+
+      applyVolume() {
+        if (typeof Tone === "undefined") return;
+        const db = this.muted || this.volume <= 0 ? -Infinity : Tone.gainToDb(this.volume);
+        Tone.Destination.volume.value = db;
+      },
+
+      setVolume(val) {
+        this.volume = Number(val) / 100;
+        const label = document.getElementById("vol-label");
+        if (label) label.textContent = `${val}%`;
+        this.applyVolume();
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        const btn = document.getElementById("btn-mute-toggle");
+        if (btn) btn.textContent = this.muted ? "🔇" : "🔊";
+        this.applyVolume();
+      },
+
+      async setTheme(themeKey) {
+        this.theme = this.themes[themeKey] ? themeKey : "mystery";
+        const sel = document.getElementById("music-theme-select");
+        if (sel) sel.value = this.theme;
+        if (this.musicOn) {
+          this.stopLoop();
+          await this.startLoop();
+        }
+      },
+
+      async toggleMusic() {
+        if (this.musicOn) {
+          this.musicOn = false;
+          this.stopLoop();
+        } else {
+          const ok = await this.ensureStarted();
+          if (ok) {
+            this.musicOn = true;
+            await this.startLoop();
+          }
+        }
+        const btn = document.getElementById("btn-music-toggle");
+        if (btn) {
+          btn.textContent = this.musicOn ? "⏸ Music ON" : "▶ Music OFF";
+          btn.className = this.musicOn
+            ? "btn btn-sm btn-success fw-bold flex-grow-1"
+            : "btn btn-sm btn-secondary fw-bold flex-grow-1";
+        }
+      },
+
+      async startLoop() {
+        const ok = await this.ensureStarted();
+        if (!ok) return;
+        this.stopLoop();
+        const notes = this.themes[this.theme] || this.themes.mystery;
+        Tone.Transport.bpm.value = this.theme === "relax" ? 84 : this.theme === "victory" ? 124 : 104;
+        this.seq = new Tone.Sequence((time, note) => {
+          if (!this.muted && this.synth) {
+            this.synth.triggerAttackRelease(note, "8n", time);
+          }
+        }, notes, "4n").start(0);
+        Tone.Transport.start();
+      },
+
+      stopLoop() {
+        try {
+          if (this.seq) {
+            this.seq.stop();
+            this.seq.dispose();
+            this.seq = null;
+          }
+          if (typeof Tone !== "undefined") Tone.Transport.stop();
+        } catch {}
+      },
+
+      async playSfx(type) {
+        if (this.muted) return;
+        const ok = await this.ensureStarted();
+        if (!ok || !this.sfxSynth) return;
+        const now = Tone.now();
+        try {
+          switch (type) {
+            case "click":
+              this.sfxSynth.triggerAttackRelease("G5", "32n", now);
+              break;
+            case "correct":
+              this.sfxSynth.triggerAttackRelease("C5", "16n", now);
+              this.sfxSynth.triggerAttackRelease("E5", "16n", now + 0.08);
+              this.sfxSynth.triggerAttackRelease("G5", "8n", now + 0.16);
+              break;
+            case "wrong":
+              this.sfxSynth.triggerAttackRelease("E3", "16n", now);
+              this.sfxSynth.triggerAttackRelease("C3", "8n", now + 0.11);
+              break;
+            case "crystal":
+              this.sfxSynth.triggerAttackRelease("A5", "16n", now);
+              this.sfxSynth.triggerAttackRelease("C#6", "16n", now + 0.07);
+              this.sfxSynth.triggerAttackRelease("E6", "8n", now + 0.14);
+              break;
+            case "treasure":
+            case "badge":
+              this.sfxSynth.triggerAttackRelease("D5", "16n", now);
+              this.sfxSynth.triggerAttackRelease("F#5", "16n", now + 0.09);
+              this.sfxSynth.triggerAttackRelease("A5", "16n", now + 0.18);
+              this.sfxSynth.triggerAttackRelease("D6", "8n", now + 0.27);
+              break;
+            case "level":
+            case "victory":
+              ["C5", "E5", "G5", "C6", "G5", "C6"].forEach((n, idx) => {
+                this.sfxSynth.triggerAttackRelease(n, "16n", now + idx * 0.09);
+              });
+              break;
+          }
+        } catch {}
+      }
+    };
+
+    /* =========================================================================
+       3. CLASSROOM TEACHER VOICE & PATTERN-TO-SPEECH ENGINE (WEB SPEECH API)
+    ========================================================================= */
+    const VoiceEngine = {
+      enabled: true,
+      autoRead: true,
+      profile: "female",
+      lastSpoken: "",
+      paused: false,
+
+      toggleEnabled() {
+        this.enabled = !this.enabled;
+        const btn = document.getElementById("btn-voice-toggle");
+        if (btn) {
+          btn.textContent = this.enabled ? "🎙️ Voice ON" : "🔇 Voice OFF";
+          btn.className = this.enabled
+            ? "btn btn-sm btn-primary fw-bold flex-grow-1"
+            : "btn btn-sm btn-secondary fw-bold flex-grow-1";
+        }
+        if (!this.enabled) this.stop();
+      },
+
+      setProfile(prof) {
+        this.profile = prof;
+      },
+
+      patternToSpeech(terms) {
+        const symbolMap = {
+          "🐝": "bee",
+          "🌸": "flower",
+          "🍀": "clover",
+          "⭐": "star",
+          "★": "star",
+          "△": "triangle",
+          "▲": "triangle",
+          "●": "circle",
+          "◆": "diamond",
+          "■": "square",
+          "🍎": "apple",
+          "🍌": "banana",
+          "🍇": "grapes",
+          "🐟": "fish",
+          "🦋": "butterfly"
+        };
+
+        return terms.map(raw => {
+          if (raw === "__") return "blank";
+          let token = String(raw);
+          Object.keys(symbolMap).forEach(sym => {
+            if (token.includes(sym)) {
+              token = token.split(sym).join(" " + symbolMap[sym] + " ");
+            }
+          });
+          token = token.replace(/(\d+)([a-zA-Z]+)/g, "$1 $2");
+          token = token.replace(/([a-zA-Z]+)(\d+)/g, "$1 $2");
+          token = token.replace(/\b([a-z])\b/g, (_, l) => l.toUpperCase());
+          return token.replace(/\s+/g, " ").trim();
+        }).join(", ");
+      },
+
+      pickBrowserVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+
+        if (this.profile === "filipino") {
+          return voices.find(v => /fil|tl|ph/i.test(v.lang + " " + v.name)) ||
+                 voices.find(v => /en-ph|en-us/i.test(v.lang)) || voices[0];
+        }
+        if (this.profile === "male") {
+          return voices.find(v => /male|david|mark|daniel|alex|george/i.test(v.name)) ||
+                 voices.find(v => /en/i.test(v.lang)) || voices[0];
+        }
+        if (this.profile === "female") {
+          return voices.find(v => /female|samantha|zira|victoria|google us english|karen/i.test(v.name)) ||
+                 voices.find(v => /en/i.test(v.lang)) || voices[0];
+        }
+        return voices.find(v => /en-us|en-gb/i.test(v.lang)) || voices[0];
+      },
+
+      speak(text, isInstruction = false) {
+        if (!this.enabled) return;
+        this.lastSpoken = text;
+
+        if (isInstruction && TeacherRecorder.useCustom && TeacherRecorder.audioUrl) {
+          TeacherRecorder.play();
+          return;
+        }
+
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          const v = this.pickBrowserVoice();
+          if (v) utter.voice = v;
+          utter.rate = 0.92;
+          utter.pitch = this.profile === "male" ? 0.92 : 1.08;
+          this.paused = false;
+          window.speechSynthesis.speak(utter);
+        } catch {}
+      },
+
+      readCurrentInstruction() {
+        const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+        if (!lvl) return;
+        const q = lvl.questions[AppState.play.qIndex];
+        if (q) this.speak(q.instruction, true);
+      },
+
+      readCurrentPattern() {
+        const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+        if (!lvl) return;
+        const q = lvl.questions[AppState.play.qIndex];
+        if (q) {
+          const spoken = this.patternToSpeech(q.terms);
+          this.speak("Listen carefully to the pattern: " + spoken);
+        }
+      },
+
+      readLabPattern() {
+        if (!AppState.lab.current) return;
+        const spoken = this.patternToSpeech(AppState.lab.current.terms);
+        this.speak("Practice pattern: " + spoken);
+      },
+
+      speakStory() {
+        this.speak(
+          "Welcome, Pattern Detective! The Pattern Wizard lost Number Island's secret pattern clues. Explore the island, find the missing terms, and restore the Pattern Crystal!"
+        );
+      },
+
+      testVoice() {
+        this.speak("Hello Grade 3 Pattern Detectives! Let's read: One A, One B, One C, Two A, Two B. Great job!");
+      },
+
+      repeatLast() {
+        if (this.lastSpoken) this.speak(this.lastSpoken);
+      },
+
+      pauseResume() {
+        if (!("speechSynthesis" in window)) return;
+        if (this.paused) {
+          window.speechSynthesis.resume();
+          this.paused = false;
+        } else {
+          window.speechSynthesis.pause();
+          this.paused = true;
+        }
+      },
+
+      stop() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        this.paused = false;
+      }
+    };
+
+    /* =========================================================================
+       4. OPTIONAL TEACHER RECORDING STUDIO (MediaRecorder API)
+    ========================================================================= */
+    const TeacherRecorder = {
+      mediaRecorder: null,
+      chunks: [],
+      audioUrl: null,
+      audioEl: null,
+      useCustom: false,
+
+      async start() {
+        const status = document.getElementById("rec-status");
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (status) status.textContent = "⚠️ Microphone recording is unavailable in this browser.";
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          this.chunks = [];
+          this.mediaRecorder = new MediaRecorder(stream);
+          this.mediaRecorder.ondataavailable = e => {
+            if (e.data.size > 0) this.chunks.push(e.data);
+          };
+          this.mediaRecorder.onstop = () => {
+            const blob = new Blob(this.chunks, { type: "audio/webm" });
+            if (this.audioUrl) URL.revokeObjectURL(this.audioUrl);
+            this.audioUrl = URL.createObjectURL(blob);
+            this.audioEl = new Audio(this.audioUrl);
+            stream.getTracks().forEach(t => t.stop());
+            document.getElementById("btn-rec-play").disabled = false;
+            document.getElementById("btn-rec-clear").disabled = false;
+            if (status) status.textContent = "✅ Teacher instruction recorded! Toggle the switch to use it.";
+          };
+          this.mediaRecorder.start();
+          document.getElementById("btn-rec-start").disabled = true;
+          document.getElementById("btn-rec-stop").disabled = false;
+          if (status) status.textContent = "🔴 Recording... speak your classroom instruction now!";
+        } catch {
+          if (status) status.textContent = "⚠️ Microphone permission denied or unavailable.";
+        }
+      },
+
+      stop() {
+        if (this.mediaRecorder && this.mediaRecorder.state !== "inactive") {
+          this.mediaRecorder.stop();
+        }
+        document.getElementById("btn-rec-start").disabled = false;
+        document.getElementById("btn-rec-stop").disabled = true;
+      },
+
+      play() {
+        if (this.audioEl) {
+          this.audioEl.currentTime = 0;
+          this.audioEl.play().catch(() => {});
+        }
+      },
+
+      handleUpload(ev) {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        if (this.audioUrl) URL.revokeObjectURL(this.audioUrl);
+        this.audioUrl = URL.createObjectURL(file);
+        this.audioEl = new Audio(this.audioUrl);
+        document.getElementById("btn-rec-play").disabled = false;
+        document.getElementById("btn-rec-clear").disabled = false;
+        const status = document.getElementById("rec-status");
+        if (status) status.textContent = `✅ Uploaded: ${file.name}`;
+      },
+
+      clear() {
+        if (this.audioUrl) URL.revokeObjectURL(this.audioUrl);
+        this.audioUrl = null;
+        this.audioEl = null;
+        this.useCustom = false;
+        document.getElementById("use-custom-audio-toggle").checked = false;
+        document.getElementById("btn-rec-play").disabled = true;
+        document.getElementById("btn-rec-clear").disabled = true;
+        const status = document.getElementById("rec-status");
+        if (status) status.textContent = "Cleared custom teacher audio.";
+      }
+    };
+
+    /* =========================================================================
+       5. NAVIGATION, REGISTRATION & HUD UPDATES
+    ========================================================================= */
+    function navigateTo(viewId) {
+      AudioEngine.playSfx("click");
+      VoiceEngine.stop();
+      clearInterval(AppState.play.timerInterval);
+
+      document.querySelectorAll(".game-view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + viewId);
+      if (target) {
+        target.classList.add("active");
+        target.scrollTop = 0;
+      }
+
+      if (viewId === "home") renderHomeLevelCards();
+      if (viewId === "achievements") renderAchievements();
+      if (viewId === "leaderboard") renderLeaderboard();
+      if (viewId === "certificate") renderCertificate();
+      if (viewId === "teacher") renderTeacherDashboard();
+      if (viewId === "imip") populateIMIPDropdown();
+      if (viewId === "lab" && !AppState.lab.current) generateLabChallenge();
+    }
+
+    function openAchievementsView() {
+      navigateTo("achievements");
+    }
+
+    function openModal(id) {
+      AudioEngine.playSfx("click");
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function openAudioStudioModal() {
+      openModal("modal-audio");
+    }
+
+    function openRegistrationModal() {
+      const dateInput = document.getElementById("reg-date");
+      if (dateInput) {
+        dateInput.value = new Date().toLocaleDateString("en-PH", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+      const errBox = document.getElementById("reg-error");
+      if (errBox) errBox.classList.add("d-none");
+
+      if (AppState.currentLearner) {
+        document.getElementById("reg-name").value = AppState.currentLearner.name;
+        document.getElementById("reg-section").value = AppState.currentLearner.section;
+        document.getElementById("reg-teacher").value = AppState.currentLearner.teacher;
+        document.getElementById("reg-school").value = AppState.currentLearner.school;
+      }
+      openModal("modal-register");
+    }
+
+    function submitRegistration(ev) {
+      ev.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const section = document.getElementById("reg-section").value.trim();
+      const teacher = document.getElementById("reg-teacher").value.trim();
+      const school = document.getElementById("reg-school").value.trim();
+      const date = document.getElementById("reg-date").value.trim() || todayFormatted;
+      const errBox = document.getElementById("reg-error");
+
+      if (!name || !section || !teacher || !school) {
+        errBox.textContent = "⚠️ Please complete your Name, Section, Teacher Name, and School Name before starting.";
+        errBox.classList.remove("d-none");
+        AudioEngine.playSfx("wrong");
+        return;
+      }
+
+      errBox.classList.add("d-none");
+
+      // Reuse existing record if matching Name + Section, otherwise create new
+      let existing = AppState.records.find(
+        r => r.name.toLowerCase() === name.toLowerCase() && r.section.toLowerCase() === section.toLowerCase()
+      );
+      if (!existing) {
+        existing = createBlankLearner({ name, section, teacher, school, date });
+        AppState.records.unshift(existing);
+      } else {
+        existing.teacher = teacher;
+        existing.school = school;
+        existing.date = date;
+      }
+
+      AppState.currentLearner = existing;
+      updateHUD();
+      renderHomeLevelCards();
+      closeModal("modal-register");
+      AudioEngine.playSfx("treasure");
+      syncRecordToGoogleSheets(existing);
+
+      const levelToLaunch = AppState.pendingLevelId || 1;
+      AppState.pendingLevelId = null;
+
+      showSwal({
+        title: `Welcome, Detective ${name}!`,
+        text: "Your Pattern Detective badge is active. Ready to explore Number Island?",
+        icon: "success",
+        confirmButtonText: "🚀 Launch Mission!"
+      }).then(() => {
+        launchLevel(levelToLaunch);
+      });
+    }
+
+    function updateHUD() {
+      const learner = AppState.currentLearner;
+      const nameEl = document.getElementById("hud-learner-name");
+      const scoreEl = document.getElementById("hud-score");
+      const crystalsEl = document.getElementById("hud-crystals");
+      const rankEl = document.getElementById("hud-rank");
+
+      if (!learner) {
+        if (nameEl) nameEl.textContent = "Guest Detective";
+        if (scoreEl) scoreEl.textContent = "0";
+        if (crystalsEl) crystalsEl.textContent = "0";
+        if (rankEl) rankEl.textContent = RANKS[0].title;
+        return;
+      }
+
+      const rank = getRankForScore(learner.score, learner.badges.includes("boss"));
+      if (nameEl) nameEl.textContent = learner.name;
+      if (scoreEl) scoreEl.textContent = learner.score;
+      if (crystalsEl) crystalsEl.textContent = learner.crystals;
+      if (rankEl) rankEl.textContent = rank.title;
+    }
+
+    function renderHomeLevelCards() {
+      const container = document.getElementById("home-level-cards");
+      if (!container) return;
+      const completed = AppState.currentLearner ? AppState.currentLearner.completedLevels : [];
+
+      container.innerHTML = LEVELS.map(lvl => {
+        const isDone = completed.includes(lvl.id);
+        const cls = lvl.id === 6 ? "boss" : isDone ? "completed" : "";
+        const statusIcon = isDone ? "✅" : lvl.id === 6 ? "💎" : "▶";
+        return `
+          <button type="button" class="level-pill-card ${cls}" onclick="launchLevel(${lvl.id})">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="font-display fw-bold" style="font-size:13.5px; color:#0f172a;">${lvl.short}</span>
+              <span style="font-size:13px;">${statusIcon}</span>
+            </div>
+            <div class="text-muted fw-bold" style="font-size:11px;">${lvl.rewardLabel}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function startAdventureFlow() {
+      if (!AppState.currentLearner) {
+        AppState.pendingLevelId = 1;
+        openRegistrationModal();
+        return;
+      }
+      const nextUnfinished = LEVELS.find(l => !AppState.currentLearner.completedLevels.includes(l.id));
+      launchLevel(nextUnfinished ? nextUnfinished.id : 1);
+    }
+
+    function showHowToPlay() {
+      AudioEngine.playSfx("click");
+      showSwal({
+        title: "🕵️ How to Play Pattern Detectives",
+        html: `
+          <div class="text-start small fw-semibold">
+            <p class="mb-2"><strong>1. Register:</strong> Enter your Name, Section, Teacher, and School so your score &amp; certificate are saved.</p>
+            <p class="mb-2"><strong>2. Explore Number Island:</strong> Solve 5 exciting regions—<strong>Repetition Forest</strong>, <strong>Increasing Mountain</strong>, <strong>Decreasing Cave</strong>, <strong>Mixed Jungle</strong>, and <strong>Pattern Master</strong>!</p>
+            <p class="mb-2"><strong>3. Use Teacher Voice:</strong> Click <em>Read Instructions</em> or <em>Read Pattern</em> to hear every clue read clearly.</p>
+            <p class="mb-0"><strong>4. Restore the Pattern Crystal:</strong> Defeat the Pattern Wizard Boss Battle to earn <strong>👑 Master Pattern Detective</strong>!</p>
+          </div>
+        `,
+        icon: "info",
+        showDenyButton: true,
+        confirmButtonText: "Got it, Detective!",
+        denyButtonText: "📺 Smart TV Launch Guide",
+        denyButtonColor: "#059669"
+      }).then(res => {
+        if (res.isDenied) openDirectLaunchGuide();
+      });
+    }
+
+    function openDirectLaunchGuide() {
+      updateTVDiagnostics();
+      openModal("modal-tv-guide");
+    }
+
+    function copyDirectLaunchChecklist() {
+      const checklist = [
+        "HOW TO OPEN DIRECTLY ON A SMART TV — PATTERN DETECTIVES (GRADE 3 MATH)",
+        "1. Upload all game files to GitHub Pages, Netlify, Vercel, Firebase Hosting, or a web server.",
+        "2. Generate a direct game URL such as https://your-school-game.netlify.app or https://yourusername.github.io/grade3-math-game/.",
+        "3. Open that URL directly on the Smart TV browser instead of opening it inside Google Sites.",
+        "4. Add the URL to the TV browser bookmarks or home screen for one-click access.",
+        "5. On first launch, click the Fullscreen button (or press F).",
+        "6. The game automatically detects large-screen displays (1366x768 up to 4K) and optimizes spacing, text, and buttons for 2-10 meter classroom viewing."
+      ].join("\n");
+
+      const temp = document.createElement("textarea");
+      temp.value = checklist;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showSwal({
+          title: "📋 Guide Copied!",
+          text: "Smart TV Direct Launch instructions copied to your clipboard.",
+          icon: "success",
+          timer: 1700,
+          showConfirmButton: false
+        });
+      } catch {
+        showSwal({
+          title: "Copy Ready",
+          text: "Use the on-screen Smart TV Direct Launch steps anytime via the TV Guide button.",
+          icon: "info"
+        });
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+
+    function confirmExitGame() {
+      AudioEngine.playSfx("click");
+      showSwal({
+        title: "Leave Number Island?",
+        text: "You can return to the map, view your certificate, or switch to a new learner.",
+        icon: "question",
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: "Switch Learner",
+        denyButtonText: "View Certificate",
+        cancelButtonText: "Stay on Island"
+      }).then(res => {
+        if (res.isConfirmed) {
+          AppState.currentLearner = null;
+          updateHUD();
+          renderHomeLevelCards();
+          openRegistrationModal();
+        } else if (res.isDenied) {
+          navigateTo("certificate");
+        }
+      });
+    }
+
+    /* =========================================================================
+       6. GAMEPLAY ENGINE (LEVELS 1-5 & BOSS BATTLE)
+    ========================================================================= */
+    function launchLevel(levelId) {
+      if (!AppState.currentLearner) {
+        AppState.pendingLevelId = levelId;
+        openRegistrationModal();
+        return;
+      }
+
+      const lvl = LEVELS.find(l => l.id === levelId) || LEVELS[0];
+      AppState.play.levelId = lvl.id;
+      AppState.play.qIndex = 0;
+      AppState.play.streak = 0;
+      AppState.play.roundCorrect = 0;
+      AppState.play.answered = false;
+      AppState.play.bossShards = 0;
+
+      AudioEngine.setTheme(lvl.theme);
+      navigateTo("play");
+      renderCurrentQuestion();
+    }
+
+    function renderBossMeter(shardsRestored) {
+      const box = document.getElementById("boss-meter-box");
+      const row = document.getElementById("boss-shards-row");
+      if (!box || !row) return;
+
+      if (AppState.play.levelId !== 6) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+      let html = "";
+      for (let i = 1; i <= 6; i++) {
+        html += `<div class="shard ${i <= shardsRestored ? "restored" : ""}">💎</div>`;
+      }
+      row.innerHTML = html;
+    }
+
+    function renderCurrentQuestion() {
+      const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+      if (!lvl) return;
+      const q = lvl.questions[AppState.play.qIndex];
+      if (!q) return;
+
+      AppState.play.answered = false;
+      AppState.play.startTime = Date.now();
+
+      document.getElementById("play-level-title").textContent = lvl.title;
+      const skillKey = q.skillTag || (lvl.category === "multiple_rule" ? "multiple" : lvl.category);
+      document.getElementById("play-category-badge").textContent = SKILL_META[skillKey]?.label || lvl.category;
+      document.getElementById("play-progress-badge").textContent = `Clue ${AppState.play.qIndex + 1} / ${lvl.questions.length}`;
+      document.getElementById("play-streak-badge").textContent = `🔥 Streak: ${AppState.play.streak}`;
+      document.getElementById("play-instruction").textContent = q.instruction;
+      document.getElementById("play-feedback-banner").textContent = "";
+      document.getElementById("play-feedback-banner").className = "fw-bold text-center px-3 py-1 rounded-pill";
+      document.getElementById("play-rule-preview").textContent = "🕵️ Tip: Look closely at what repeats, grows, or shrinks!";
+      document.getElementById("btn-next-question").style.display = "none";
+
+      renderBossMeter(AppState.play.bossShards);
+
+      // Render pattern tiles
+      const tilesEl = document.getElementById("play-pattern-tiles");
+      tilesEl.innerHTML = q.terms.map((term, idx) => {
+        const isBlank = term === "__";
+        return `<div class="pattern-tile ${isBlank ? "blank-slot" : ""}" data-tile-idx="${idx}">${isBlank ? "?" : escapeHtml(term)}</div>`;
+      }).join("");
+
+      // Render shuffled choices
+      const choicesEl = document.getElementById("play-choices-grid");
+      choicesEl.className = q.isRuleQuestion ? "choices-grid rule-mode" : "choices-grid";
+      const shuffled = shuffleArray(q.choices);
+      choicesEl.innerHTML = "";
+      shuffled.forEach(choiceText => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn" + (q.isRuleQuestion ? " rule-choice-btn" : "");
+        btn.textContent = choiceText;
+        btn.onclick = () => selectAnswer(choiceText, btn);
+        choicesEl.appendChild(btn);
+      });
+
+      // Start question timer
+      clearInterval(AppState.play.timerInterval);
+      const timerEl = document.getElementById("play-timer-badge");
+      timerEl.textContent = "⏱️ 0s";
+      AppState.play.timerInterval = setInterval(() => {
+        const secs = Math.floor((Date.now() - AppState.play.startTime) / 1000);
+        timerEl.textContent = `⏱️ ${secs}s`;
+      }, 500);
+
+      // Auto-read instruction & pattern if enabled
+      if (VoiceEngine.autoRead && VoiceEngine.enabled) {
+        const spokenTerms = VoiceEngine.patternToSpeech(q.terms);
+        VoiceEngine.speak(`${q.instruction} ${q.isRuleQuestion ? "" : "The pattern is: " + spokenTerms}`, false);
+      }
+    }
+
+    function selectAnswer(chosen, clickedBtn) {
+      if (AppState.play.answered) return;
+      AppState.play.answered = true;
+      clearInterval(AppState.play.timerInterval);
+
+      const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+      const q = lvl.questions[AppState.play.qIndex];
+      const learner = AppState.currentLearner;
+      const elapsedSec = Math.floor((Date.now() - AppState.play.startTime) / 1000);
+      const skillKey = q.skillTag || (lvl.category === "multiple_rule" ? "multiple" : lvl.category);
+
+      if (learner && learner.stats[skillKey]) {
+        learner.stats[skillKey].attempts += 1;
+      }
+
+      const allBtns = document.querySelectorAll("#play-choices-grid .choice-btn");
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === q.answer) {
+          b.classList.add("is-correct");
+        }
+      });
+
+      const banner = document.getElementById("play-feedback-banner");
+      const rulePreview = document.getElementById("play-rule-preview");
+
+      if (chosen === q.answer) {
+        clickedBtn.classList.add("is-correct");
+        AppState.play.streak += 1;
+        AppState.play.roundCorrect += 1;
+
+        if (learner && learner.stats[skillKey]) {
+          learner.stats[skillKey].correct += 1;
+        }
+
+        // Fill blanks visually
+        const answerParts = q.answer.split(",").map(s => s.trim());
+        const blanks = document.querySelectorAll("#play-pattern-tiles .blank-slot");
+        blanks.forEach((slot, idx) => {
+          slot.textContent = answerParts[idx] || q.answer;
+          slot.classList.remove("blank-slot");
+          slot.classList.add("filled-correct");
+        });
+
+        // Score calculation (base + speed bonus + streak bonus)
+        const speedBonus = elapsedSec <= 8 ? 10 : elapsedSec <= 15 ? 5 : 0;
+        const streakBonus = AppState.play.streak >= 3 ? 10 : AppState.play.streak === 2 ? 5 : 0;
+        const earned = lvl.basePoints + speedBonus + streakBonus;
+        if (learner) {
+          learner.score += earned;
+          if (lvl.id === 6) {
+            AppState.play.bossShards += 1;
+            learner.crystals = Math.max(learner.crystals, AppState.play.bossShards);
+            renderBossMeter(AppState.play.bossShards);
+            AudioEngine.playSfx("crystal");
+          } else {
+            AudioEngine.playSfx("correct");
+          }
+        }
+
+        banner.textContent = `🎉 Correct! +${earned} pts${speedBonus ? " (⚡ Speed Bonus!)" : ""}${streakBonus ? " (🔥 Streak!)" : ""}`;
+        banner.className = "fw-bold text-center px-3 py-1 rounded-pill bg-success text-white animate__animated animate__bounceIn";
+        VoiceEngine.speak("Great job, Detective! That is correct!");
+      } else {
+        clickedBtn.classList.add("is-wrong");
+        AppState.play.streak = 0;
+        AudioEngine.playSfx("wrong");
+        banner.textContent = `💡 Nice try! The correct answer is "${q.answer}".`;
+        banner.className = "fw-bold text-center px-3 py-1 rounded-pill bg-danger text-white animate__animated animate__headShake";
+        VoiceEngine.speak("Good try! Let's check the pattern rule together.");
+      }
+
+      rulePreview.textContent = `📘 Pattern Rule: ${q.rule}`;
+      document.getElementById("play-streak-badge").textContent = `🔥 Streak: ${AppState.play.streak}`;
+      updateHUD();
+
+      const nextBtn = document.getElementById("btn-next-question");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = AppState.play.qIndex + 1 < lvl.questions.length ? "Next Clue ➡" : "Finish Level 🏆";
+    }
+
+    function showCurrentHint() {
+      const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+      if (!lvl) return;
+      const q = lvl.questions[AppState.play.qIndex];
+      if (!q) return;
+      AudioEngine.playSfx("click");
+      VoiceEngine.speak("Detective hint: " + q.hint);
+      showSwal({
+        title: "💡 Detective Clue Hint",
+        text: q.hint,
+        icon: "info",
+        confirmButtonText: "Thanks!"
+      });
+    }
+
+    function nextQuestion() {
+      const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+      if (!lvl) return;
+      if (AppState.play.qIndex + 1 < lvl.questions.length) {
+        AppState.play.qIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        completeCurrentLevel();
+      }
+    }
+
+    function completeCurrentLevel() {
+      const lvl = LEVELS.find(l => l.id === AppState.play.levelId);
+      const learner = AppState.currentLearner;
+      const total = lvl.questions.length;
+      const correct = AppState.play.roundCorrect;
+      const isPerfect = correct === total;
+      let bonusText = "";
+
+      if (learner) {
+        if (!learner.completedLevels.includes(lvl.id)) {
+          learner.completedLevels.push(lvl.id);
+        }
+        if (!learner.badges.includes(lvl.badgeId)) {
+          learner.badges.push(lvl.badgeId);
+        }
+        if (lvl.id === 3 && learner.crystals < 1) {
+          learner.crystals = 1;
+        }
+        if (isPerfect) {
+          learner.score += 30;
+          bonusText = "\n🌟 Perfect Round Bonus: +30 pts!";
+        }
+        if (lvl.id === 6 && correct >= 4) {
+          learner.crystals = 6;
+          learner.score += 50;
+          bonusText += "\n💎 Pattern Crystal Fully Restored: +50 pts!";
+        }
+        updateHUD();
+        renderHomeLevelCards();
+        syncRecordToGoogleSheets(learner);
+      }
+
+      AudioEngine.playSfx(lvl.id === 6 ? "victory" : "level");
+
+      const nextLvl = LEVELS.find(l => l.id === lvl.id + 1);
+      const title = lvl.id === 6
+        ? "👑 PATTERN CRYSTAL RESTORED!"
+        : `🎉 ${lvl.title} Complete!`;
+      const msg = lvl.id === 6
+        ? `Amazing work, ${learner?.name || "Detective"}! You solved ${correct}/${total} Boss Wizard clues and earned the title Master Pattern Detective!${bonusText}`
+        : `You solved ${correct} out of ${total} pattern clues and unlocked a Detective Badge!${bonusText}`;
+
+      VoiceEngine.speak(title + " " + msg);
+
+      showSwal({
+        title: title,
+        text: msg,
+        icon: "success",
+        showCancelButton: true,
+        confirmButtonText: nextLvl ? `Next: ${nextLvl.short} ➡` : "🎓 View Certificate",
+        cancelButtonText: "🗺️ Back to Map"
+      }).then(res => {
+        if (res.isConfirmed) {
+          if (nextLvl) {
+            launchLevel(nextLvl.id);
+          } else {
+            navigateTo("certificate");
+          }
+        } else {
+          navigateTo("home");
+        }
+      });
+    }
+
+    /* =========================================================================
+       7. UNLIMITED RANDOM PATTERN GENERATOR LAB
+    ========================================================================= */
+    function generateLabChallenge() {
+      AudioEngine.playSfx("click");
+      const rawType = document.getElementById("lab-type").value;
+      const diff = document.getElementById("lab-difficulty").value;
+      const types = ["repeating", "increasing", "decreasing", "mixed", "letter", "shape"];
+      const chosenType = rawType === "random" ? types[Math.floor(Math.random() * types.length)] : rawType;
+
+      let sequence = [];
+      let rule = "";
+      const blanksCount = diff === "hard" ? 2 : 1;
+
+      if (chosenType === "repeating") {
+        const pools = [
+          ["🐝", "🌸", "🍀"],
+          ["1a", "1b", "1c"],
+          ["5★", "4★", "3★"],
+          ["100", "90", "80"],
+          ["2△", "4△", "6△"]
+        ];
+        const block = pools[Math.floor(Math.random() * pools.length)];
+        const len = diff === "easy" ? 2 : 3;
+        const unit = block.slice(0, len);
+        for (let i = 0; i < 8; i++) sequence.push(unit[i % unit.length]);
+        rule = `Repeating block: ${unit.join(", ")}`;
+      } else if (chosenType === "increasing") {
+        const step = diff === "easy" ? [2, 5, 10][Math.floor(Math.random() * 3)] : [3, 4, 6, 7][Math.floor(Math.random() * 4)];
+        const start = Math.floor(Math.random() * 10) + 2;
+        for (let i = 0; i < 7; i++) sequence.push(String(start + i * step));
+        rule = `Increasing by +${step} each term`;
+      } else if (chosenType === "decreasing") {
+        const step = diff === "easy" ? [2, 5, 10][Math.floor(Math.random() * 3)] : [3, 4, 6, 8][Math.floor(Math.random() * 4)];
+        const start = step * 8 + Math.floor(Math.random() * 12);
+        for (let i = 0; i < 7; i++) sequence.push(String(start - i * step));
+        rule = `Decreasing by -${step} each term`;
+      } else if (chosenType === "letter") {
+        const letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
+        const startNum = Math.floor(Math.random() * 4) + 1;
+        for (let i = 0; i < 7; i++) sequence.push(`${letters[i]}${startNum + i}`);
+        rule = "Letter moves forward (+1) and number increases by +1";
+      } else if (chosenType === "shape") {
+        const shapes = ["★", "△", "●", "◆"];
+        const s1 = shapes[Math.floor(Math.random() * shapes.length)];
+        const step = diff === "easy" ? 2 : 3;
+        const start = step;
+        for (let i = 0; i < 7; i++) sequence.push(`${start + i * step}${s1}`);
+        rule = `Number increases by +${step} with repeating symbol ${s1}`;
+      } else {
+        // Mixed (Repeating + Increasing/Decreasing)
+        const mode = Math.random() < 0.5 ? "groupInc" : "altDec";
+        if (mode === "groupInc") {
+          const lets = ["a", "b", "c"];
+          for (let i = 0; i < 8; i++) {
+            const grp = Math.floor(i / 3) + 1;
+            sequence.push(`${grp}${lets[i % 3]}`);
+          }
+          rule = "Letters repeat (a, b, c) while group number increases by +1";
+        } else {
+          const syms = ["★", "●"];
+          const start = 30 + Math.floor(Math.random() * 20);
+          for (let i = 0; i < 7; i++) {
+            sequence.push(`${start - i * 2}${syms[i % 2]}`);
+          }
+          rule = "Numbers decrease by -2 while symbols alternate ★, ●";
+        }
+      }
+
+      const shownLen = sequence.length - blanksCount;
+      const visible = sequence.slice(0, shownLen);
+      const missing = sequence.slice(shownLen);
+      const answer = missing.join(", ");
+      const displayTerms = visible.concat(Array(blanksCount).fill("__"));
+
+      // Build plausible distractors
+      const distractors = new Set([answer]);
+      let guard = 0;
+      while (distractors.size < 4 && guard < 30) {
+        guard++;
+        const alt = missing.map(tok => {
+          const numMatch = tok.match(/\d+/);
+          if (numMatch) {
+            const orig = Number(numMatch[0]);
+            const delta = [1, -1, 2, -2, 3, 5, -5][Math.floor(Math.random() * 7)];
+            return tok.replace(numMatch[0], String(Math.max(1, orig + delta)));
+          }
+          const pool = ["🐝", "🌸", "🍀", "★", "△", "●", "1a", "2b", "3c"];
+          return pool[Math.floor(Math.random() * pool.length)];
+        }).join(", ");
+        if (alt !== answer) distractors.add(alt);
+      }
+
+      AppState.lab.current = {
+        terms: displayTerms,
+        answer,
+        rule,
+        choices: shuffleArray(Array.from(distractors)),
+        category: chosenType === "letter" ? "increasing" : chosenType === "shape" ? "repeating" : chosenType
+      };
+      AppState.lab.answered = false;
+
+      document.getElementById("lab-prompt").textContent =
+        blanksCount > 1
+          ? `Find the next ${blanksCount} missing terms (${chosenType.toUpperCase()} • ${diff.toUpperCase()}):`
+          : `Find the missing term (${chosenType.toUpperCase()} • ${diff.toUpperCase()}):`;
+      document.getElementById("lab-feedback").textContent = "";
+
+      document.getElementById("lab-tiles").innerHTML = displayTerms.map(t =>
+        `<div class="pattern-tile ${t === "__" ? "blank-slot" : ""}">${t === "__" ? "?" : escapeHtml(t)}</div>`
+      ).join("");
+
+      const choicesEl = document.getElementById("lab-choices");
+      choicesEl.innerHTML = "";
+      AppState.lab.current.choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = c;
+        btn.onclick = () => checkLabAnswer(c, btn);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function checkLabAnswer(chosen, btn) {
+      if (AppState.lab.answered || !AppState.lab.current) return;
+      AppState.lab.answered = true;
+      const cur = AppState.lab.current;
+
+      document.querySelectorAll("#lab-choices .choice-btn").forEach(b => {
+        b.disabled = true;
+        if (b.textContent === cur.answer) b.classList.add("is-correct");
+      });
+
+      const fb = document.getElementById("lab-feedback");
+      if (chosen === cur.answer) {
+        btn.classList.add("is-correct");
+        AudioEngine.playSfx("correct");
+        const parts = cur.answer.split(",").map(s => s.trim());
+        document.querySelectorAll("#lab-tiles .blank-slot").forEach((slot, i) => {
+          slot.textContent = parts[i] || cur.answer;
+          slot.classList.remove("blank-slot");
+          slot.classList.add("filled-correct");
+        });
+        if (AppState.currentLearner) {
+          AppState.currentLearner.score += 10;
+          updateHUD();
+        }
+        fb.innerHTML = `<span class="text-success">🎉 Awesome! +10 practice pts • Rule: ${escapeHtml(cur.rule)}</span>`;
+      } else {
+        btn.classList.add("is-wrong");
+        AudioEngine.playSfx("wrong");
+        fb.innerHTML = `<span class="text-danger">💡 Correct answer: ${escapeHtml(cur.answer)} • Rule: ${escapeHtml(cur.rule)}</span>`;
+      }
+    }
+
+    /* =========================================================================
+       8. ACHIEVEMENTS, LEADERBOARD & CERTIFICATE VIEWS
+    ========================================================================= */
+    function renderAchievements() {
+      const learner = AppState.currentLearner || createBlankLearner({
+        name: "Guest Detective", section: "Grade 3", teacher: "Teacher", school: "School", date: todayFormatted
+      });
+
+      const rankRow = document.getElementById("achievements-rank-row");
+      rankRow.innerHTML = RANKS.map(r => {
+        const unlocked = learner.score >= r.min || (r.min === 650 && learner.badges.includes("boss"));
+        return `
+          <div class="col-md-4 col-lg">
+            <div class="p-3 rounded-4 border text-center h-100 ${unlocked ? "bg-warning bg-opacity-25 border-warning" : "bg-light opacity-50"}">
+              <div class="font-display fw-bold fs-6">${r.title}</div>
+              <div class="small fw-bold text-secondary mt-1">${r.desc}</div>
+              <div class="badge rounded-pill ${unlocked ? "bg-success" : "bg-secondary"} mt-2">${unlocked ? "Unlocked!" : r.min + " pts"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const badgeRow = document.getElementById("achievements-badges-row");
+      badgeRow.innerHTML = BADGES.map(b => {
+        const unlocked = learner.badges.includes(b.id);
+        return `
+          <div class="col-md-4 col-sm-6">
+            <div class="p-3 rounded-4 border d-flex align-items-center gap-3 h-100 ${unlocked ? "bg-success bg-opacity-10 border-success" : "bg-light opacity-50"}">
+              <div style="font-size:34px;">${b.icon}</div>
+              <div>
+                <div class="font-display fw-bold">${b.name}</div>
+                <div class="small fw-semibold text-secondary">${b.desc}</div>
+                <span class="badge ${unlocked ? "bg-success" : "bg-secondary"} mt-1">${unlocked ? "✅ Earned" : "🔒 Locked"}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById("leaderboard-tbody");
+      if (!tbody) return;
+      const sorted = AppState.records.slice().sort((a, b) => b.score - a.score);
+      tbody.innerHTML = sorted.map((r, idx) => {
+        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+        const rank = getRankForScore(r.score, r.badges.includes("boss"));
+        const acc = getLearnerAccuracy(r);
+        const isCurrent = AppState.currentLearner && AppState.currentLearner.id === r.id;
+        return `
+          <tr class="${isCurrent ? "table-warning" : ""}">
+            <td class="fs-5">${medal}</td>
+            <td>${escapeHtml(r.name)} ${isCurrent ? '<span class="badge bg-primary ms-1">You</span>' : ""}</td>
+            <td>${escapeHtml(r.section)}</td>
+            <td>${rank.title}</td>
+            <td><span class="badge bg-info text-dark">${acc}%</span></td>
+            <td>💎 ${r.crystals}/6</td>
+            <td class="text-primary fs-6">⭐ ${r.score}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderCertificate() {
+      const learner = AppState.currentLearner || AppState.records[0];
+      const rank = getRankForScore(learner.score, learner.badges.includes("boss"));
+      document.getElementById("cert-name").textContent = learner.name;
+      document.getElementById("cert-section").textContent = learner.section;
+      document.getElementById("cert-school").textContent = learner.school;
+      document.getElementById("cert-title").textContent = rank.title;
+      document.getElementById("cert-score").textContent = learner.score;
+      document.getElementById("cert-date").textContent = learner.date || todayFormatted;
+      document.getElementById("cert-teacher").textContent = learner.teacher;
+    }
+
+    /* =========================================================================
+       9. LEARNING GAP ANALYTICS, TEACHER DASHBOARD & IMIP AUTO-POPULATION
+    ========================================================================= */
+    function analyzeLearnerGaps(learner) {
+      const gaps = [];
+      const targetSkills = [];
+      const tutorNotes = [];
+      const breakdown = [];
+
+      Object.keys(SKILL_META).forEach(key => {
+        const stat = learner.stats[key] || { attempts: 0, correct: 0 };
+        const pct = stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
+        const meta = SKILL_META[key];
+
+        let status = "Not Yet Assessed";
+        if (pct !== null) {
+          if (pct < 75) {
+            status = "Needs Intervention";
+            gaps.push(meta.gapText);
+            targetSkills.push(meta.targetSkill);
+            tutorNotes.push(meta.tutorNote);
+          } else if (pct < 90) {
+            status = "Developing Mastery";
+            targetSkills.push(meta.targetSkill);
+          } else {
+            status = "Mastered";
+          }
+        }
+        breakdown.push({ key, label: meta.label, attempts: stat.attempts, correct: stat.correct, pct, status });
+      });
+
+      const overallAcc = getLearnerAccuracy(learner);
+      let tier = "Tier 1: Enrichment & Mastery";
+      if (overallAcc < 60 || gaps.length >= 3) {
+        tier = "Tier 3: Intensive Intervention";
+      } else if (overallAcc < 80 || gaps.length >= 1) {
+        tier = "Tier 2: Targeted Guided Practice";
+      }
+
+      if (gaps.length === 0) {
+        gaps.push("No major learning gaps detected across assessed pattern types.");
+        targetSkills.push("Extend multi-rule patterns and explain algebraic relationships independently.");
+        tutorNotes.push("Demonstrates mastery of pattern recognition and is able to independently identify missing terms.");
+      }
+
+      return { gaps, targetSkills, tutorNotes, breakdown, overallAcc, tier };
+    }
+
+    function requestAdminAccess(targetView) {
+      AudioEngine.playSfx("click");
+      showSwal({
+        title: "🔐 Teacher & IMIP Access",
+        text: "Enter Teacher PIN to open the dashboard (Default PIN: 1234):",
+        input: "password",
+        inputPlaceholder: "Enter 4-digit PIN",
+        inputAttributes: { maxlength: 10, autocapitalize: "off", autocorrect: "off" },
+        showCancelButton: true,
+        confirmButtonText: "Unlock Dashboard",
+        cancelButtonText: "Cancel"
+      }).then(res => {
+        if (res.isConfirmed) {
+          if (String(res.value || "").trim() === TEACHER_PIN) {
+            AudioEngine.playSfx("treasure");
+            navigateTo(targetView);
+          } else {
+            AudioEngine.playSfx("wrong");
+            showSwal({
+              title: "Incorrect PIN",
+              text: "Please enter the valid Teacher PIN (Default: 1234).",
+              icon: "error"
+            });
+          }
+        }
+      });
+    }
+
+    function renderTeacherDashboard() {
+      const recs = AppState.records;
+      const count = recs.length;
+      const scores = recs.map(r => r.score);
+      const avgScore = count ? Math.round(scores.reduce((a, b) => a + b, 0) / count) : 0;
+      const highScore = count ? Math.max(...scores) : 0;
+      const lowScore = count ? Math.min(...scores) : 0;
+
+      // Aggregate mastery per pattern type
+      const skillKeys = Object.keys(SKILL_META);
+      const skillRates = {};
+      skillKeys.forEach(k => {
+        let att = 0;
+        let cor = 0;
+        recs.forEach(r => {
+          att += r.stats[k]?.attempts || 0;
+          cor += r.stats[k]?.correct || 0;
+        });
+        skillRates[k] = att > 0 ? Math.round((cor / att) * 100) : 0;
+      });
+
+      const mostMissedKey = skillKeys.reduce((minK, k) => (skillRates[k] < skillRates[minK] ? k : minK), skillKeys[0]);
+
+      // KPI Cards
+      document.getElementById("teacher-kpi-row").innerHTML = `
+        <div class="col-6 col-md-2"><div class="p-2 bg-primary bg-opacity-10 border border-primary rounded-4 text-center"><div class="small fw-bold text-primary">Learners</div><div class="font-display fs-3 fw-bold">${count}</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-success bg-opacity-10 border border-success rounded-4 text-center"><div class="small fw-bold text-success">Avg Score</div><div class="font-display fs-3 fw-bold">${avgScore}</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-warning bg-opacity-25 border border-warning rounded-4 text-center"><div class="small fw-bold text-dark">Highest</div><div class="font-display fs-3 fw-bold">${highScore}</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-danger bg-opacity-10 border border-danger rounded-4 text-center"><div class="small fw-bold text-danger">Lowest</div><div class="font-display fs-3 fw-bold">${lowScore}</div></div></div>
+        <div class="col-12 col-md-4"><div class="p-2 bg-info bg-opacity-10 border border-info rounded-4 text-center"><div class="small fw-bold text-primary">Most Missed Pattern Type</div><div class="font-display fs-6 fw-bold text-danger mt-1">${SKILL_META[mostMissedKey].label} (${skillRates[mostMissedKey]}%)</div></div></div>
+      `;
+
+      // Tier grouping counts
+      const tierBuckets = {
+        "Tier 1: Enrichment & Mastery": [],
+        "Tier 2: Targeted Guided Practice": [],
+        "Tier 3: Intensive Intervention": []
+      };
+
+      const learnersTbody = document.getElementById("teacher-learners-tbody");
+      const sorted = recs.slice().sort((a, b) => b.score - a.score);
+      learnersTbody.innerHTML = sorted.map(r => {
+        const analysis = analyzeLearnerGaps(r);
+        tierBuckets[analysis.tier].push(r.name);
+        const badgeCls = analysis.tier.startsWith("Tier 3") ? "bg-danger" : analysis.tier.startsWith("Tier 2") ? "bg-warning text-dark" : "bg-success";
+        return `
+          <tr>
+            <td class="fw-bold">${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.section)}</td>
+            <td class="fw-bold text-primary">${r.score}</td>
+            <td><span class="badge ${badgeCls}">${analysis.overallAcc}%</span></td>
+            <td class="small">${escapeHtml(analysis.gaps[0])}</td>
+            <td><button type="button" class="btn btn-xs btn-outline-danger py-0 px-2 small fw-bold" onclick="openIMIPForLearner('${r.id}')">📊 IMIP</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Section summary table
+      const sectionsMap = {};
+      recs.forEach(r => {
+        if (!sectionsMap[r.section]) sectionsMap[r.section] = { count: 0, scoreSum: 0, accSum: 0 };
+        sectionsMap[r.section].count += 1;
+        sectionsMap[r.section].scoreSum += r.score;
+        sectionsMap[r.section].accSum += getLearnerAccuracy(r);
+      });
+      document.getElementById("teacher-section-tbody").innerHTML = Object.entries(sectionsMap).map(([sec, d]) => `
+        <tr>
+          <td>${escapeHtml(sec)}</td>
+          <td>${d.count}</td>
+          <td>${Math.round(d.scoreSum / d.count)}</td>
+          <td>${Math.round(d.accSum / d.count)}%</td>
+        </tr>
+      `).join("");
+
+      // Intervention grouping list
+      document.getElementById("teacher-intervention-list").innerHTML = Object.entries(tierBuckets).map(([tierName, names]) => `
+        <div class="mb-2">
+          <span class="fw-bold">${tierName} (${names.length}):</span>
+          <span class="text-secondary">${names.length ? names.map(escapeHtml).join(", ") : "None"}</span>
+        </div>
+      `).join("");
+
+      // Charts (Chart.js)
+      if (typeof Chart !== "undefined") {
+        if (AppState.charts.mastery) AppState.charts.mastery.destroy();
+        if (AppState.charts.groups) AppState.charts.groups.destroy();
+
+        const ctx1 = document.getElementById("chart-pattern-mastery").getContext("2d");
+        AppState.charts.mastery = new Chart(ctx1, {
+          type: "bar",
+          data: {
+            labels: skillKeys.map(k => SKILL_META[k].label.split(" ")[0]),
+            datasets: [{
+              label: "Class Mastery (%)",
+              data: skillKeys.map(k => skillRates[k]),
+              backgroundColor: ["#22c55e", "#0ea5e9", "#64748b", "#f59e0b", "#8b5cf6", "#f43f5e"],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, max: 100 } },
+            plugins: { legend: { display: false } }
+          }
+        });
+
+        const ctx2 = document.getElementById("chart-intervention-groups").getContext("2d");
+        AppState.charts.groups = new Chart(ctx2, {
+          type: "doughnut",
+          data: {
+            labels: ["Tier 1 Mastery", "Tier 2 Guided", "Tier 3 Intensive"],
+            datasets: [{
+              data: [
+                tierBuckets["Tier 1: Enrichment & Mastery"].length,
+                tierBuckets["Tier 2: Targeted Guided Practice"].length,
+                tierBuckets["Tier 3: Intensive Intervention"].length
+              ],
+              backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"]
+            }]
+          },
+          options: { responsive: true }
+        });
+      }
+
+      // Populate Google Apps Script Snippet
+      document.getElementById("gas-url-input").value = AppState.gasUrl;
+      document.getElementById("gas-code-box").value = `function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("PatternDetectives_Records") || ss.insertSheet("PatternDetectives_Records");
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp","Learner Name","Section","Teacher","School","Date","Score","Accuracy %","Crystals","Intervention Tier","Identified Gaps"]);
+  }
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date(), d.name, d.section, d.teacher, d.school, d.date, d.score, d.accuracy, d.crystals, d.tier, d.gaps]);
+  return ContentService.createTextOutput(JSON.stringify({status:"ok"})).setMimeType(ContentService.MimeType.JSON);
+}`;
+    }
+
+    function openIMIPForLearner(id) {
+      navigateTo("imip");
+      const sel = document.getElementById("imip-learner-select");
+      if (sel) {
+        sel.value = id;
+        renderIMIPForm(id);
+      }
+    }
+
+    function populateIMIPDropdown() {
+      const sel = document.getElementById("imip-learner-select");
+      if (!sel) return;
+      sel.innerHTML = AppState.records.map(r =>
+        `<option value="${r.id}">${escapeHtml(r.name)} (${escapeHtml(r.section)})</option>`
+      ).join("");
+      const defaultId = AppState.currentLearner ? AppState.currentLearner.id : AppState.records[0]?.id;
+      if (defaultId) {
+        sel.value = defaultId;
+        renderIMIPForm(defaultId);
+      }
+    }
+
+    function renderIMIPForm(learnerId) {
+      const learner = AppState.records.find(r => r.id === learnerId) || AppState.records[0];
+      if (!learner) return;
+      const analysis = analyzeLearnerGaps(learner);
+
+      document.getElementById("imip-name").textContent = learner.name;
+      document.getElementById("imip-teacher").textContent = learner.teacher;
+      document.getElementById("imip-section").textContent = learner.section;
+      document.getElementById("imip-school").textContent = learner.school;
+      document.getElementById("imip-date").textContent = learner.date || todayFormatted;
+      document.getElementById("imip-score-summary").textContent = `${analysis.overallAcc}% Mastery • ${learner.score} pts (${analysis.tier})`;
+      document.getElementById("imip-sig-teacher").textContent = learner.teacher;
+
+      document.getElementById("imip-gaps-cell").innerHTML =
+        `<ul class="mb-0 ps-3">${analysis.gaps.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul>`;
+      document.getElementById("imip-skills-cell").innerHTML =
+        `<ul class="mb-0 ps-3">${analysis.targetSkills.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`;
+      document.getElementById("imip-notes-cell").innerHTML =
+        `<ul class="mb-0 ps-3">${analysis.tutorNotes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>`;
+
+      document.getElementById("imip-breakdown-tbody").innerHTML = analysis.breakdown.map(b => `
+        <tr>
+          <td class="fw-bold">${escapeHtml(b.label)}</td>
+          <td>${b.attempts}</td>
+          <td>${b.correct}</td>
+          <td>${b.pct === null ? "—" : b.pct + "%"}</td>
+          <td class="fw-bold ${b.status === "Needs Intervention" ? "text-danger" : b.status === "Mastered" ? "text-success" : "text-warning"}">${b.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* =========================================================================
+       10. EXPORTS (CSV, EXCEL, PDF) & GOOGLE SHEETS APPS SCRIPT SYNC
+    ========================================================================= */
+    function exportCSV() {
+      const headers = ["Learner Name", "Section", "Teacher", "School", "Date", "Score", "Accuracy %", "Crystals", "Intervention Tier", "Identified Gaps"];
+      const rows = AppState.records.map(r => {
+        const a = analyzeLearnerGaps(r);
+        return [r.name, r.section, r.teacher, r.school, r.date, r.score, a.overallAcc, r.crystals, a.tier, a.gaps.join("; ")]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      });
+      const csv = [headers.join(","), ...rows].join("\n");
+      downloadBlob(csv, "Pattern_Detectives_Grade3_Report.csv", "text/csv;charset=utf-8;");
+    }
+
+    function exportExcel() {
+      let tableHtml = `<table border="1"><tr><th>Learner Name</th><th>Section</th><th>Teacher</th><th>School</th><th>Date</th><th>Score</th><th>Accuracy %</th><th>Crystals</th><th>Tier</th><th>Gaps</th></tr>`;
+      AppState.records.forEach(r => {
+        const a = analyzeLearnerGaps(r);
+        tableHtml += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.section)}</td><td>${escapeHtml(r.teacher)}</td><td>${escapeHtml(r.school)}</td><td>${escapeHtml(r.date)}</td><td>${r.score}</td><td>${a.overallAcc}%</td><td>${r.crystals}/6</td><td>${escapeHtml(a.tier)}</td><td>${escapeHtml(a.gaps.join("; "))}</td></tr>`;
+      });
+      tableHtml += `</table>`;
+      downloadBlob(tableHtml, "Pattern_Detectives_Grade3_Report.xls", "application/vnd.ms-excel");
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function exportElementToPDF(elementId, filename, orientation = "portrait") {
+      const el = document.getElementById(elementId);
+      const stage = document.getElementById("tv-stage");
+      if (!el || typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") {
+        showSwal({ title: "Print Fallback", text: "Opening print dialog so you can Save as PDF.", icon: "info" })
+          .then(() => window.print());
+        return;
+      }
+
+      const prevTransform = stage ? stage.style.transform : "";
+      try {
+        // Temporarily reset stage transform so html2canvas renders crisply at 1:1
+        if (stage) stage.style.transform = "none";
+        const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation, unit: "pt", format: "a4" });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 24;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+        const w = canvas.width * ratio;
+        const h = canvas.height * ratio;
+        pdf.addImage(imgData, "PNG", (pageW - w) / 2, margin, w, h);
+        pdf.save(filename);
+        AudioEngine.playSfx("treasure");
+      } catch {
+        showSwal({ title: "Export Notice", text: "Could not build PDF directly—use Print → Save as PDF.", icon: "warning" });
+      } finally {
+        if (stage) stage.style.transform = prevTransform;
+        applySmartTVScaling();
+      }
+    }
+
+    function copyTextFromId(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showSwal({ title: "📋 Copied!", text: "Google Apps Script copied to your clipboard.", icon: "success", timer: 1600, showConfirmButton: false });
+      } catch {
+        showSwal({ title: "Select & Copy", text: "Press Ctrl+C to copy the highlighted script.", icon: "info" });
+      }
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById("gas-url-input").value.trim();
+      AppState.gasUrl = val;
+      showSwal({
+        title: val ? "💾 Sync URL Saved!" : "URL Cleared",
+        text: val ? "Learner records will now automatically sync to your Google Sheet." : "Live Google Sheets sync disabled.",
+        icon: "success",
+        timer: 1800,
+        showConfirmButton: false
+      });
+    }
+
+    async function syncRecordToGoogleSheets(record) {
+      if (!AppState.gasUrl || !record) return;
+      const analysis = analyzeLearnerGaps(record);
+      const payload = {
+        name: record.name,
+        section: record.section,
+        teacher: record.teacher,
+        school: record.school,
+        date: record.date,
+        score: record.score,
+        accuracy: analysis.overallAcc,
+        crystals: record.crystals,
+        tier: analysis.tier,
+        gaps: analysis.gaps.join("; ")
+      };
+      try {
+        await fetch(AppState.gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+    }
+
+    async function syncAllToGoogleSheets() {
+      if (!AppState.gasUrl) {
+        showSwal({
+          title: "No Web App URL Set",
+          text: "Paste your deployed Google Apps Script Web App URL and click Save URL first.",
+          icon: "warning"
+        });
+        return;
+      }
+      for (const r of AppState.records) {
+        await syncRecordToGoogleSheets(r);
+      }
+      showSwal({
+        title: "☁️ Synced!",
+        text: "All learner records were sent to your Google Sheet.",
+        icon: "success"
+      });
+    }
+
+    /* =========================================================================
+       11. STANDALONE 16:9 SMART TV AUTO-DETECTION, SCALING & FULLSCREEN ENGINE
+    ========================================================================= */
+    const TV_DESIGN_WIDTH = 1280;
+    const TV_DESIGN_HEIGHT = 720;
+    const TVState = {
+      userOverride: null, // null = automatic detection, true/false = manual toggle
+      isLargeScreen: false,
+      deviceLabel: "Desktop / Display",
+      lastScale: 1
+    };
+
+    function getNativeFullscreenEl() {
+      return (
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement ||
+        null
+      );
+    }
+
+    function updateFullscreenButtonLabel() {
+      const btn = document.getElementById("fullscreen-btn");
+      if (!btn) return;
+      btn.textContent = getNativeFullscreenEl() ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+    }
+
+    /**
+     * Automatically detects Smart TVs, interactive flat panels, and large widescreen
+     * classroom displays (1366x768 up to 4K 3840x2160) to optimize spacing, text size,
+     * and button contrast for 2–10 meter classroom viewing distances.
+     */
+    function detectLargeScreenDevice() {
+      const ua = navigator.userAgent || "";
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const screenW = (window.screen && window.screen.width) || vw;
+      const screenH = (window.screen && window.screen.height) || vh;
+      const dpr = window.devicePixelRatio || 1;
+      const physicalW = Math.round(screenW * dpr);
+      const aspect = vw / Math.max(vh, 1);
+
+      const isSmartTVUA = /SmartTV|SMART-TV|Tizen|Web0S|WebOS|Android TV|AFT[A-Z0-9]|BRAVIA|HbbTV|NetCast|AppleTV|CrKey|Roku|Viera|Aquos|GoogleTV|PlayStation|Xbox/i.test(ua);
+      const isWidescreenHDPlus = vw >= 1280 && vh >= 680 && aspect >= 1.5;
+      const is4KOrLargeDisplay = screenW >= 1920 || physicalW >= 2560;
+      const isFullscreenTV = Boolean(getNativeFullscreenEl()) && aspect >= 1.5;
+
+      let label = "Standard Desktop";
+      if (isSmartTVUA) {
+        label = physicalW >= 3800 ? "4K Smart TV" : "Smart TV";
+      } else if (physicalW >= 3800 && aspect >= 1.5) {
+        label = "4K Interactive / Large TV Display";
+      } else if (screenW >= 1920 && aspect >= 1.5) {
+        label = "Full HD / Classroom TV Display";
+      } else if (isWidescreenHDPlus) {
+        label = "16:9 Widescreen Classroom Display";
+      } else if (vw < 900 && vh > vw) {
+        label = "Mobile / Portrait Tablet";
+      }
+
+      TVState.deviceLabel = label;
+      const autoDetected = isSmartTVUA || is4KOrLargeDisplay || isWidescreenHDPlus || isFullscreenTV;
+      TVState.isLargeScreen = TVState.userOverride !== null ? TVState.userOverride : autoDetected;
+      return TVState.isLargeScreen;
+    }
+
+    function updateTVDiagnostics() {
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const stage = document.getElementById("tv-stage");
+      const tvBtn = document.getElementById("tv-mode-btn");
+
+      if (stage) {
+        stage.classList.toggle("tv-classroom-mode", TVState.isLargeScreen);
+      }
+      if (tvBtn) {
+        tvBtn.classList.toggle("tv-active", TVState.isLargeScreen);
+        const suffix = TVState.userOverride === null ? "Auto" : TVState.isLargeScreen ? "ON" : "OFF";
+        tvBtn.textContent = TVState.isLargeScreen ? `📺 TV 2–10m (${suffix})` : `🖥️ Standard (${suffix})`;
+      }
+
+      const devEl = document.getElementById("diag-device-type");
+      const resEl = document.getElementById("diag-resolution");
+      const scaleEl = document.getElementById("diag-scale");
+      const badgeEl = document.getElementById("diag-distance-badge");
+      if (devEl) devEl.textContent = TVState.deviceLabel;
+      if (resEl) resEl.textContent = `${vw} × ${vh}`;
+      if (scaleEl) scaleEl.textContent = `${Math.round(TVState.lastScale * 100)}%`;
+      if (badgeEl) {
+        badgeEl.textContent = TVState.isLargeScreen ? "2–10m Classroom TV Mode Active" : "Standard Close-Up Mode";
+        badgeEl.className = TVState.isLargeScreen
+          ? "badge rounded-pill bg-success px-3 py-1"
+          : "badge rounded-pill bg-secondary px-3 py-1";
+      }
+    }
+
+    function toggleClassroomTVMode() {
+      AudioEngine.playSfx("click");
+      TVState.userOverride = !TVState.isLargeScreen;
+      applySmartTVScaling();
+    }
+
+    function applySmartTVScaling() {
+      const stage = document.getElementById("tv-stage");
+      const viewport = document.getElementById("tv-viewport");
+      if (!stage || !viewport) return;
+
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const isPortraitMobile = vw < 900 && vh > vw;
+
+      detectLargeScreenDevice();
+
+      if (isPortraitMobile) {
+        // Fluid touch layout for portrait phones/tablets
+        stage.style.width = "100vw";
+        stage.style.height = "100vh";
+        stage.style.transform = "none";
+        TVState.lastScale = 1;
+        updateTVDiagnostics();
+        return;
+      }
+
+      // Uniform proportional scale from 16:9 baseline (1280×720) for 1366×768 up to 4K TVs (3840×2160)
+      // while expanding logical stage dimensions to fill 100vw × 100vh edge-to-edge with zero letterboxing
+      const scale = Math.min(vw / TV_DESIGN_WIDTH, vh / TV_DESIGN_HEIGHT);
+      const logicalW = Math.round(vw / scale);
+      const logicalH = Math.round(vh / scale);
+
+      stage.style.width = `${logicalW}px`;
+      stage.style.height = `${logicalH}px`;
+      stage.style.transform = `scale(${scale})`;
+      TVState.lastScale = scale;
+
+      updateTVDiagnostics();
+    }
+
+    function toggleFullscreen() {
+      const wrapper = document.getElementById("game-wrapper");
+      if (!wrapper) return;
+
+      if (!getNativeFullscreenEl()) {
+        const req =
+          wrapper.requestFullscreen ||
+          wrapper.webkitRequestFullscreen ||
+          wrapper.mozRequestFullScreen ||
+          wrapper.msRequestFullscreen;
+
+        if (req) {
+          Promise.resolve(req.call(wrapper)).catch(() => {
+            showSwal({
+              title: "📺 Fullscreen Tip",
+              text: "Your browser preview restricted automatic fullscreen. Press F11 on your keyboard or open your direct hosted URL on your Smart TV browser for true fullscreen!",
+              icon: "info",
+              showDenyButton: true,
+              confirmButtonText: "Got it!",
+              denyButtonText: "📺 Open Direct Launch Guide",
+              denyButtonColor: "#059669"
+            }).then(res => {
+              if (res.isDenied) openDirectLaunchGuide();
+            });
+          });
+        }
+      } else {
+        const exit =
+          document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.mozCancelFullScreen ||
+          document.msExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+      }
+    }
+
+    ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(evt => {
+      document.addEventListener(evt, () => {
+        updateFullscreenButtonLabel();
+        setTimeout(applySmartTVScaling, 60);
+      });
+    });
+
+    window.addEventListener("resize", applySmartTVScaling);
+    window.addEventListener("orientationchange", () => setTimeout(applySmartTVScaling, 120));
+
+    // Keyboard shortcut 'F' to toggle Smart TV fullscreen when not typing in inputs
+    document.addEventListener("keydown", ev => {
+      const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+      if ((ev.key === "f" || ev.key === "F") && tag !== "input" && tag !== "textarea" && tag !== "select") {
+        ev.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    /* =========================================================================
+       12. APPLICATION BOOTSTRAP
+    ========================================================================= */
+    window.onload = function () {
+      updateHUD();
+      renderHomeLevelCards();
+      applySmartTVScaling();
+      updateFullscreenButtonLabel();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+    };
+  </script>
+</body>
+</html>
